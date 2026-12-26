@@ -1,6 +1,6 @@
 # Three pins and the Navier-Stokes velocity gradient
 
-[Paper I · Local reconstruction](paper/three-pins.pdf) · [Paper II · Spin, compression and return flow](paper/spin.pdf) · [Lean proofs](ThreePins) · [TriOcta Lab](https://github.com/pzychozen/tri-octagon-toy-kernel)
+[Paper I · Local reconstruction](paper/three-pins.pdf) · [Paper II · Spin, compression and return flow](paper/spin.pdf) · [Paper III · Moving pins in a changing flow](paper/sweep.pdf) · [Lean index](PROOFS.md) · [TriOcta Lab](https://github.com/pzychozen/tri-octagon-toy-kernel)
 
 [![Proofs and examples](https://github.com/pzychozen/navier-stokes-three-pins/actions/workflows/verify.yml/badge.svg)](https://github.com/pzychozen/navier-stokes-three-pins/actions/workflows/verify.yml)
 
@@ -16,6 +16,14 @@
 - A Gaussian return flow balances the axial flux exactly. Paper II shows why a smooth, decaying axisymmetric velocity of finite energy cannot keep the specified finite angular expansion for a time interval unless it vanishes. See Sections 07–11 for the hypotheses and proof.
 - In a separate periodic experiment, two energy-matched configurations transferred energy in opposite directions across one frequency cutoff. The opposed layers also transferred energy from one band toward both coarser and finer modes at all four checkpoints.
 - The bound for infinitely many shrinking structures requires a uniform summability estimate. Deriving it for general flows remains open. No global solution or breakdown of the Millennium problem is claimed.
+
+## Paper III · Can a moving probe close the gap?
+
+[Read Paper III online](paper/sweep.md) · [Illustrated PDF](paper/sweep.pdf) · [Interactive sweep](examples/sweep.html) · [Recursive Water controls](analysis/water.md) · [Identical full-time plane readings](analysis/history.md)
+
+A continuously shrinking spiral can separate the matched shells. A second pair agrees across the entire equatorial plane at the initial time. Tilt the rigid frame by 31.091° to give two pins a height of half their horizontal radius. With three successive turns the second difference also cancels linear temporal drift. On an exact decaying shear at initial length 1/512 and period equal to length squared, the true spin rate is −0.5. Two successive turns give +1.494930. Three turns recover −0.499991 and two synchronized frames give −0.49999918.
+
+**What can still go unseen?** For any positive error tolerance, [the verified periodic example](ThreePins/GradientGap.lean) has identical planar velocities and gradients closer than that tolerance for all time, yet allows an arbitrarily large difference in the initial cubed L³ integrals. A separate localized example avoids both tilted cones. The angular bound in Sections 14–16 identifies the missing information.
 
 ## Paper I · The result in one equation
 
@@ -38,11 +46,13 @@ For a forward displacement the signed step is $h$. For the opposite displacement
 
 **Scope.** The theorem recovers a local derivative in a limit. At fixed nonzero radii even perfect data can conceal opposite stretching signs. The result is kinematic and applies to smooth incompressible Navier-Stokes flows at a given time. This project makes no claim to settle [global existence or breakdown](https://www.claymath.org/library/monographs/MPPc.pdf#page=64) or to reproduce [OpenAI's forced-flow construction](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
 
-## Explore the three offline experiments
+## Explore the four offline experiments
 
-Download the [repository ZIP](https://github.com/pzychozen/navier-stokes-three-pins/archive/refs/heads/main.zip), extract it and open the HTML files in a browser. Keep the adjacent JavaScript files in place. All three work offline. The Tri-Octagon application is linked above and is optional.
+Download the [repository ZIP](https://github.com/pzychozen/navier-stokes-three-pins/archive/refs/heads/main.zip), extract it and open the HTML files in a browser. Keep the adjacent JavaScript files in place. All four work offline. The Tri-Octagon application is linked above and is optional.
 
-Start with **[Matched vortices](examples/twins.html)**. Compare radii 0.84 and 1.00 with 0.35, then reveal the difference and inspect the saved numerical snapshots. **[Spin and return](examples/spin.html)** follows an exact material ring and lets you probe the flux through a localized return flow. The second animation follows tracers in a frozen field.
+In **[Moving pins](examples/sweep.html)** compare a frozen field with the live shear. Repeat with synchronized radii to see how timing changes the sign of the estimate.
+
+**[Matched vortices](examples/twins.html)** lets you compare radii 0.84 and 1.00 with 0.35, then reveal the difference and inspect the saved numerical snapshots. **[Spin and return](examples/spin.html)** follows an exact material ring and lets you probe the flux through a localized return flow. The second animation follows tracers in a frozen field.
 
 In **[Three-pin sampling](examples/index.html)** try these checks.
 
@@ -62,21 +72,36 @@ In **[Three-pin sampling](examples/index.html)** try these checks.
 | [Spin](ThreePins/Spin.lean) | Affine momentum balance, angular momentum, singular rates, periodicity and finite-energy obstruction |
 | [Return](ThreePins/Return.lean) | Angular coefficients, radial derivative identity and the degree-one obstruction under explicit hypotheses |
 | [Twins](ThreePins/Twins.lean) | Sampling, slope and rate identities, moment fit and energy polarization |
+| [Radial](ThreePins/Radial.lean) | Sign identity, simple zeros and matching across a zero given the reduced equations |
+| [Tail](ThreePins/Tail.lean) | Positive radial profiles, the interval length bound and finite cutoff obstruction |
+| [Sweep](ThreePins/Sweep.lean) | Hidden curvature, inclined recovery, noise and successive differences |
+| [Matched](ThreePins/Matched.lean) | Gaussian fields, planar agreement, divergence, center values and weighted integrals |
+| [Quadrature](ThreePins/Quadrature.lean) | Six-angle averages and tilted reconstruction under explicit Cartesian Taylor bounds |
+| [Timing](ThreePins/Timing.lean) | Persistent bias, sharp three-turn noise and a convergence theorem |
+| [Synchronized](ThreePins/Synchronized.lean) | Simultaneous pairs, timing mismatch and the two-frame limit |
+| [Water](ThreePins/Water.lean) | Sixfold and eightfold angular means, cancellation, noise and the order-48 exception |
+| [History](ThreePins/History.lean) | Exact periodic shears with identical planar velocities and arbitrarily different initial cubic integrals |
+| [GradientGap](ThreePins/GradientGap.lean) | The same pair can have arbitrarily close planar gradients for all future times |
+| [Angular](ThreePins/Angular.lean) | Weighted meridian and integrated cubic estimates, finite scale convolution |
+| [Stack](ThreePins/Stack.lean) | Infinite convolution on all integer scales for cube-summable input |
+| [Blind](ThreePins/Blind.lean) | Hidden localized fields, divergence preservation and concentration at fixed energy |
 
-The audit checks **64 Lean theorems** across seven modules, 31 from Paper I and 33 from Paper II. The full angular argument, whole-space integral construction, recursive norm estimates and simulation results are separate from the machine-checked lemmas.
+**[235 Lean theorems in 20 modules](PROOFS.md)**. The first two editions contained 64 statements. This release adds 171, including extensions to the earlier radial and scale arguments. Each index entry links to the exact hypotheses. The audit checks the index against the sources. Regenerate it with `python verify.py --write-index` when you edit the proofs.
+
+**What remains open?** The radial results start from reduced equations. The full reduction from the PDE, parts of the whole-space integral arguments and the conversion from smoothness to the scan's Taylor bounds remain written proofs. Neither the manuscripts nor Lean establish a uniform bound for general three-dimensional evolution. The numerical experiments supply additional checks.
 
 Use Lean via elan, Git, Node.js and Python 3.11 or 3.12. The pinned Lean toolchain and lake manifest select the mathlib version. From the repository root, the following commands fetch the imported mathlib modules, build the proofs, list the axioms they use and test the numerical examples.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Calculus.Deriv.Add Mathlib.Analysis.Calculus.Deriv.Inv Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.Calculus.Deriv.Prod Mathlib.Analysis.Calculus.LineDeriv.Basic Mathlib.Analysis.Calculus.MeanValue Mathlib.Analysis.InnerProductSpace.Basic Mathlib.Analysis.Real.Sqrt Mathlib.Basic.Real.Basic Mathlib.LinearAlgebra.Matrix.Notation Mathlib.MeasureTheory.Group.Integral Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.FinCases Mathlib.Tactic.FunProp Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Topology.Algebra.Group.Order Mathlib.Topology.Algebra.Order.Field
-python verify.py
+python verify.py --fetch
 node examples/test.mjs
 node examples/spin-test.mjs
+node examples/sweep-test.mjs
 ```
 
 The Lean audit accepts the standard principles propext, Classical.choice and Quot.sound. The numerical suite checks 1,200 gradient cases, six polynomial steps and 99 radius ratios.
 
-### Reproduce Paper II
+### Reproduce Papers II and III
 
 In an isolated Python environment run the following commands from the repository root. The full simulations check the recorded CSV values with floating-point tolerances. Reduce the worker count on smaller machines. The pinned PDF rendering dependencies are included.
 
@@ -84,12 +109,16 @@ In an isolated Python environment run the following commands from the repository
 python -m pip install -r requirements.txt
 python analysis/check.py
 python analysis/layers.py
+python analysis/history.py
+python analysis/sweep.py
+python analysis/water_scan.py
 python simulation/test_vortices.py
 python simulation/twins.py --workers 2
 python simulation/vortices.py --workers 2
 python simulation/transfer.py --workers 2
 python paper/render.py
 python paper/render.py --spin
+python paper/render.py --sweep
 ~~~
 
-The two manuscripts in [paper](paper/) contain the equation text and figure positions. The PDFs add the vector diagrams and tables. The second paper uses the saved CSV files for its figures. These are standalone fluid experiments. No native Tri-Octagon update is modified.
+The three manuscripts in [paper](paper/) contain the equation text and figure positions. The PDFs add the vector diagrams and tables. Papers II and III use the saved CSV files for their figures. The default Water test is self-contained. [Run the full historical replay](analysis/water.md#reproduce) with the separate set of 9,087 phase triples. These are standalone fluid experiments. No native Tri-Octagon update is modified.

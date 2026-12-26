@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three pins · A moving probe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ed;color:#112f3d;font:16px/1.5 system-ui,sans-serif;--sea:#08766b;--ink:#102d39}
+main{max-width:1140px;padding:26px;margin:auto}
+header,nav,.row,label,.choice,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #adbeba;padding-bottom:15px}nav{gap:16px}
+.tag,header b{font:700 12px/1.4 system-ui;letter-spacing:1.45px;text-transform:uppercase}.tag,a{color:var(--sea)}a{font-size:14px}
+h1,h2{font:normal 26px/1.08 Georgia,serif;margin:6px 0 11px}
+h1{font-size:clamp(36px,5vw,54px);letter-spacing:-1.5px;margin:25px 0 10px}
+p{margin:6px 0 17px;max-width:870px;color:#425b64}
+button{cursor:pointer;background:white;color:#12655e;border:1px solid #9fbbb9;padding:8px 13px;font:600 14px system-ui;border-radius:6px}
+button:hover{border-color:#194f4a}button[aria-pressed=true],#play{background:var(--sea);color:white;border-color:var(--sea)}
+button:focus-visible,input:focus-visible{outline:3px solid #ec912d;outline-offset:2px}
+.choice{gap:0;flex-wrap:nowrap}.choice button{border-radius:0}.choice button:first-child{border-radius:6px 0 0 6px}.choice button:last-child{border-radius:0 6px 6px 0}
+section{display:grid;grid-template-columns:1.57fr minmax(345px,1fr);gap:15px;margin:15px 0}
+article{min-width:0;border:1px solid #cdd8d7;border-radius:9px;background:white;padding:21px}
+.dark{background:var(--ink);color:#edf9f7;border-color:var(--ink);display:flex;flex-direction:column}
+.dark .tag{color:#80e1d0}.dark button{padding:6px 11px;border-color:#72979d;background:transparent;color:#e8f7f5}
+.dark button[aria-pressed=true]{background:#dbefeb;color:var(--ink)}
+svg{display:block;width:100%;margin:auto;overflow:visible}
+.key{font-size:13px;border-top:1px solid #355962;padding-top:10px;gap:8px}
+.key span{display:flex;align-items:center;gap:6px}.key span:before{content:"";background:currentColor;border-radius:50%;width:8px;height:8px}
+.key span:first-child{color:#f6dda5}.key span:nth-child(2){color:#68e4ce}.key span:nth-child(3){color:#ffb181}
+.dark output{color:#edf9f7;margin-left:auto}
+#play{min-width:90px}input{width:100%;margin:7px 0 0;accent-color:var(--sea);cursor:pointer}
+label{font-weight:500;font-size:14px;margin-top:13px}output,td{font:15px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--sea)}
+#move{font-size:14px;color:#506970}.presets{gap:5px;margin-top:6px}.presets button{padding:5px 9px;font-size:13px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px;border-top:1px solid #cdd8d7;padding-top:12px}
+small{font-size:13px;color:#465d67}.read output{display:block;font-size:19px}.read div+div output{color:#ab472e}
+#difference{font-size:14px;color:#425b64;margin:8px 0 0;min-height:3em}
+.lower{grid-template-columns:1fr 1fr}.lower p{font-size:14px;margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin-top:4px;text-align:right}th,td{border-bottom:1px solid #d4e1df;padding:8px 6px}th{text-align:left;font:500 14px system-ui}thead th:not(:first-child){text-align:right}td:last-child{color:#9c452b}
+tr.selected{background:#e5f5f0}.selected th{font-weight:700}
+#notice{background:#eaf4f1;border-left:3px solid var(--sea);padding:12px;color:var(--ink)}
+.eq{font:19px/1.4 Georgia,serif;color:var(--sea);margin:16px 0 8px}footer{font-size:14px;color:#506972;margin-bottom:5px}
+@media(max-width:840px){main{padding:16px}section,.lower{grid-template-columns:1fr}article{padding:16px}}
+@media(max-width:525px){main{padding:12px}h1{margin-top:18px}.dark{padding:13px}.key{font-size:12px}.dark output{width:100%;font-size:14px}nav{gap:10px}th,td{font-size:13px;padding:7px 4px}.tag{font-size:11px}.choice button{padding:8px 11px}.eq{font-size:17px}}
+</style>
+<main>
+<header><b>Tri-Octagon / Fluid mechanics</b><nav><a href="twins.html">Matched vortices</a><a href="#live">Live flow ↓</a><a href="../paper/sweep.md">Scan method ↗</a></nav></header>
+<h1>What can a moving pin see?</h1>
+<p>Turn three pins inward through two revolutions of a frozen flow. Compare two vortices that agree on the original shells, then try a pair that agrees everywhere in the middle plane.</p>
+<div class="row">
+<div class="choice" role="group" aria-label="Vortex pair"><button id="shells" aria-pressed="false">Matched shells</button><button id="plane" aria-pressed="true">Matched plane</button></div>
+<div class="choice" role="group" aria-label="Pin frame"><button id="flat" aria-pressed="false">Flat</button><button id="tilt" aria-pressed="true">Tilt 31.09°</button></div>
+<button id="reset">Reset</button>
+</div>
+<section>
+<article class="dark">
+<div class="row"><span class="tag">Spiral scan · fixed snapshot</span><button id="zoom" aria-pressed="true">Auto zoom</button></div>
+<svg id="scene" viewBox="0 0 570 330" role="img" aria-label="Three paired pins spinning and contracting around a vertical axis"></svg>
+<div class="key"><span>A · level</span><span>B · positive tip</span><span>C · positive tip</span><output id="point"></output></div>
+</article>
+<article>
+<div class="row"><button id="play">▶ Play</button><span id="move">Two revolutions</span></div>
+<label for="tau">Scan position <output id="turn"></output></label>
+<input type="range" id="tau" min="0" max="2" step="0.001" value="0.08">
+<label for="length">Starting pin length H <output id="hv"></output></label>
+<input type="range" id="length" min="0.01" max="1" step="0.01" value="0.35">
+<div class="row presets"><button data-h="1">1.00</button><button data-h=".84">0.84</button><button data-h=".35">0.35</button><button data-h=".01">0.01</button></div>
+<label for="ratio">Length retained per turn q <output id="qv"></output></label>
+<input type="range" id="ratio" min=".35" max=".96" step=".01" value=".84">
+<div class="read"><div><small>Plus angular speed</small><output id="wp"></output></div><div><small>Minus angular speed</small><output id="wm"></output></div></div>
+<p id="difference"></p>
+</article>
+</section>
+<section class="lower">
+<article>
+<span class="tag">Full scan · six paired readings</span>
+<h2>Rate of change of central spin</h2>
+<table><thead><tr><th>Measurement</th><th>Plus</th><th>Minus</th></tr></thead><tbody>
+<tr id="flatRow"><th>Flat estimate</th><td id="fp"></td><td id="fm"></td></tr>
+<tr id="tiltRow"><th>Tilted estimate</th><td id="tp"></td><td id="tm"></td></tr>
+<tr><th>Exact rate</th><td>+1.0000</td><td>−1.0000</td></tr></tbody></table>
+<p id="notice" aria-live="polite"></p>
+</article>
+<article><span class="tag">Reading the experiment</span><h2>One turn between samples</h2>
+<p>The faint curves trace the six tips. Filled tips point along each pin’s positive direction. The dashed level ring marks radius 1 when in view. Play moves only the probe. The table always uses the whole path.</p>
+<div class="eq">1 + 0.8 [W(r,z) − W(qr,qz)] / [(1 − q²) r²]</div>
+<p>Average this estimate at six angles 60° apart in the first turn, each paired with the same angle one turn later. W is angular speed at pin B. Pin C reads the same value by symmetry.</p>
+<p>The tilt gives |z| = r/2 on B and C. Only this angle gives the required radial and vertical weights in the small-radius limit. The flat row deliberately applies the same formula.</p>
+</article>
+</section>
+<footer>Both snapshot pairs have unit central spin, unit axial strain and viscosity 0.1. Their measured rates are instantaneous.</footer>
+<hr style="margin:32px 0;border:0;border-top:1px solid #adbeba">
+<div class="tag" id="live">Independent test · exact periodic flow</div>
+<h2 style="font-size:34px;margin-top:12px">The water changes while the pin moves.</h2>
+<p>The fluid now moves along the y axis with speed 2 sin(x) cos(2z) exp(−t/2). At the center, the initial spin changes at <b>−0.500000</b>. Can the clock recover this rate as it turns? This test uses the tilted frame and q = 0.84 throughout.</p>
+<section>
+<article class="dark">
+<div class="row"><span class="tag">Absolute error · log scale</span><span style="color:#ffb181">● Two turns</span><span style="color:#68e4ce">● Three turns</span><span style="color:#c2b5ff">● Both clocks</span></div>
+<svg id="chart" role="img" aria-label="Rate errors versus starting pin length on logarithmic axes" viewBox="0 0 570 300"></svg>
+<div class="row" style="font-size:14px;color:#c9e1e6"><span>Starting pin length H</span><span>Smaller →</span></div></article>
+<article>
+<div class="row"><b>Time per turn</b><small id="period"></small></div>
+<div class="row presets"><button id="frozen">Frozen</button><button id="fixed">Fixed · 0.001</button><button id="scaled">Scaled · H²</button></div>
+<label for="depth">Starting length <output id="liveH"></output></label>
+<input type="range" id="depth" min="0" max="9" step="1" value="9">
+<div class="read"><div><small>Two turns</small><output id="rate0" style="color:#ab472e;font-size:17px"></output></div><div><small>Three turns</small><output id="rate1" style="color:#08766b;font-size:17px"></output></div></div>
+<div class="row" style="padding:8px 0;border-bottom:1px solid #d4e1df"><small>Both clocks · one turn</small><output id="rate2" style="color:#5b44af;font-size:17px"></output></div>
+<p style="margin:8px 0">Exact rate &nbsp; −0.500000</p>
+<p id="tips" style="font-size:14px;margin:12px 0 0"></p>
+</article>
+</section>
+<footer>Each point starts a new scan at time zero. Two turns compare a pair of readings. A third turn compares two consecutive changes. In the paired test, the two clocks measure simultaneously while both frames shrink. All three methods assume noiseless readings. <a href="../analysis/sweep.csv">Recorded values ↗</a></footer>
+</main>
+<script src="sweep.js"></script>
+</html>

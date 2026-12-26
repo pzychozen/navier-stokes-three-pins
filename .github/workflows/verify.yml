@@ -29,10 +29,11 @@ jobs:
           lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' ThreePins/*.lean | sort -u)
       - name: Build the local theorems and audit assumptions
         run: python3 verify.py
-      - name: Test both offline flow models
+      - name: Test offline flow models
         run: |
           node examples/test.mjs
           node examples/spin-test.mjs
+          node examples/sweep-test.mjs
 
   fluid:
     runs-on: ubuntu-24.04
@@ -49,6 +50,9 @@ jobs:
         run: |
           .venv/bin/python analysis/check.py
           .venv/bin/python analysis/layers.py
+          .venv/bin/python analysis/history.py
+          .venv/bin/python analysis/sweep.py
+          .venv/bin/python analysis/water_scan.py
       - name: Replay three periodic studies against the recorded data
         env:
           OPENBLAS_NUM_THREADS: '1'

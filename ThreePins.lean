@@ -5,3 +5,16 @@ import ThreePins.Balanced
 import ThreePins.Spin
 import ThreePins.Return
 import ThreePins.Twins
+import ThreePins.Sweep
+import ThreePins.Timing
+import ThreePins.Angular
+import ThreePins.History
+import ThreePins.Quadrature
+import ThreePins.Matched
+import ThreePins.Water
+import ThreePins.Synchronized
+import ThreePins.GradientGap
+import ThreePins.Stack
+import ThreePins.Tail
+import ThreePins.Radial
+import ThreePins.Blind
