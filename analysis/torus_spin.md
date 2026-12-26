@@ -78,8 +78,7 @@ $$
 For an exact nearest neighbor and a velocity with spatial and temporal Lipschitz constants $L_x,L_t$, the launch error is therefore at most
 
 $$
-L_x\left(\frac{\pi(R+r)\Omega}{f}+\frac{\pi r}{W}\right)
-+ L_t\frac{9W}{8\Omega}.
+L_x\left(\frac{\pi(R+r)\Omega}{f}+\frac{\pi r}{W}\right)+ L_t\frac{9W}{8\Omega}.
 $$
 
 A numerical tie may add up to $10^{-6}L_x$. For this flow the three columns of the spatial gradient have lengths $0.8,1.2,1$ multiplied by the decay. Thus $L_x=\sqrt{3.08}$ suffices. Bounding each squared component by twice the sum of the two squared terms gives $|u|\le\sqrt{6.16}$ and $L_t=0.1\sqrt{6.16}$.
