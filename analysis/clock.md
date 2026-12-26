@@ -19,37 +19,37 @@ The opposite tips have heights $-o,-i$. Both positive heights increase on the se
 On the $2\pi$ torus use the mean-one heat kernel $K_a$ and the unforced shear
 
 $$
-u(z,t)=\left(B+A c_s[K_{s+\nu t}(z-z_*)-1],0,0\right),\qquad
+u(z,t)=\left(B+A c_s[K_{s+\nu t}(z-z_{\star})-1],0,0\right),\qquad
 c_s=(K_{2s}(0)-1)^{-1/2},\qquad \nu=0.1 .
 $$
 
 The field is divergence free. Advection vanishes because there is no dependence on the first coordinate. Each component solves the heat equation with constant pressure. Superposing a second such layer preserves these properties. The flow changes with physical time $t$, so changing the observation speed changes the readings. There is no vortex stretching in this family.
 
-The parameter $s$ is a squared length, with Gaussian standard deviation $\sqrt{2s}$ initially. A smaller $s$ means a shorter diffusion time. The controller knows the geometry, viscosity, sensor error bound and speed limits. It has no input for $s,z_*,A,B$, future observations or the score.
+The parameter $s$ is a squared length, with Gaussian standard deviation $\sqrt{2s}$ initially. A smaller $s$ means a shorter diffusion time. The controller knows the geometry, viscosity, sensor error bound and speed limits. It has no input for $s,z_{\star},A,B$, future observations or the score.
 
 ## 2. What the difference between scales tells us
 
 Start with the ideal single Gaussian after removal of its background. Allow the positive prefactor $a_j$ to change arbitrarily between visits. At time $t_j$ the two tips see
 
 $$
-f_j(x)=a_j\exp\left(-\frac{(x-z_*)^2}{4(s+\nu t_j)}\right).
+f_j(x)=a_j\exp\left(-\frac{(x-z_{\star})^2}{4(s+\nu t_j)}\right).
 $$
 
 Let $m_j=(o_j+i_j)/2$. Subtract the logs and divide by the tip separation. The unknown log amplitude cancels. Factoring the difference of squares gives
 
 $$
 D_j=\frac{\log f_j(o_j)-\log f_j(i_j)}{o_j-i_j}
-=\frac{z_*-m_j}{2(s+\nu t_j)} .
+=\frac{z_{\star}-m_j}{2(s+\nu t_j)} .
 $$
 
-Each visit gives a line in the plane of possible values of $s,z_*$. Two different slopes determine their intersection.
+Each visit gives a line in the plane of possible values of $s,z_{\star}$. Two different slopes determine their intersection.
 
 $$
 \widehat s=\frac{(m_1-m_0)/2+\nu(t_1D_1-t_0D_0)}{D_0-D_1},
 \qquad \widehat z=m_1+2(\widehat s+\nu t_1)D_1.
 $$
 
-If consistent slopes coincide at $D$, increasing $s$ by any $h>0$ and shifting $z_*$ by $2hD$ preserves both lines. Adjusting the per-visit amplitudes reproduces all four values. This ambiguity uses the freedom in those amplitudes. [ScaleClock](../ThreePins/ScaleClock.lean) proves both statements.
+If consistent slopes coincide at $D$, increasing $s$ by any $h>0$ and shifting $z_{\star}$ by $2hD$ preserves both lines. Adjusting the per-visit amplitudes reproduces all four values. This ambiguity uses the freedom in those amplitudes. [ScaleClock](../ThreePins/ScaleClock.lean) proves both statements.
 
 ### Error and refusal
 
@@ -66,11 +66,11 @@ The true errors are at most these values under the stated hypotheses. The paired
 Why is that extra allowance reasonable for one layer? For the central Gaussian image the ratios of the negative reference signal to the outer and inner signals are respectively
 
 $$
-\exp\left(-\frac{4z_*o}{4w}\right),\qquad
-\exp\left(-\frac{(o+i)(2z_*+o-i)}{4w}\right),\qquad w=s+\nu t .
+\exp\left(-\frac{4z_{\star}o}{4w}\right),\qquad
+\exp\left(-\frac{(o+i)(2z_{\star}+o-i)}{4w}\right),\qquad w=s+\nu t .
 $$
 
-For the single-layer test range $s\le2^{-8},z_*\ge0.35$, probes start fitting at $i\ge0.13$. Below $i=0.17$ we have $\tau<0.005$ and $w\le2^{-8}+0.0005$. Above it use $w\le2^{-8}+0.0019$. Substituting the lower tip heights in each interval bounds both ratios by $10^{-5}$. The resulting log bias fits inside the allowance. Periodic image tails at these ages and positions are negligible. The replay also checks the actual paired $s$ errors on the single-layer cases. These arguments do not cover arbitrary mixtures or temporal interpolation.
+For the single-layer test range $s\le2^{-8},z_{\star}\ge0.35$, probes start fitting at $i\ge0.13$. Below $i=0.17$ we have $\tau<0.005$ and $w\le2^{-8}+0.0005$. Above it use $w\le2^{-8}+0.0019$. Substituting the lower tip heights in each interval bounds both ratios by $10^{-5}$. The resulting log bias fits inside the allowance. Periodic image tails at these ages and positions are negligible. The replay also checks the actual paired $s$ errors on the single-layer cases. These arguments do not cover arbitrary mixtures or temporal interpolation.
 
 Require $\Delta s\le0.1\widehat s$, $\Delta z\le0.01$, the inferred interval entirely ahead of the inner tip and inside the scan, and a compatible middle observation. The paired method tries spans of 2, 4, …, 128 valid readings and commits at the first passing check. If none passes it keeps scouting.
 
@@ -94,7 +94,7 @@ Divide the remaining turn distance by $t_{\mathrm{plan}}-t$, clipping to 1 throu
 - **Outer history** takes four successive outer observations at a common stride. It uses the log secants of the first and last pairs at their mean times and checks the middle pair. It tries strides 1, 2, …, 64 in powers of two. The outer tip can read a narrow layer before the inner one sees anything. Time variation within each pair makes this an approximation. It aims at the same inferred height.
 - **Whole arc** ($\mathrm{guard}$) uses that same outer fit but budgets for $T-\tau$ turns. It still uses the location for fit acceptance. It declines to assume that the first fitted center is the final destination. We added this rule after observing the two-layer failure below, then drew a fresh set of cases.
 
-Controls include inner history alone, the first valid fit from either the paired or outer method, an alarm from either clock at contrast above $8\epsilon$, and a relay that boosts to maximum speed on the outer alarm until the paired fit commits. The two informed controls receive the true $s$ or both $s,z_*$. They use $\nu/s$ or the isolated-image deadline speed, with the same limits.
+Controls include inner history alone, the first valid fit from either the paired or outer method, an alarm from either clock at contrast above $8\epsilon$, and a relay that boosts to maximum speed on the outer alarm until the paired fit commits. The two informed controls receive the true $s$ or both $s,z_{\star}$. They use $\nu/s$ or the isolated-image deadline speed, with the same limits.
 
 ## 4. What counts as a hit?
 
@@ -127,7 +127,7 @@ The scout starts at 4,096. The whole-arc controller slows down in 451 cases. Mea
 
 ### A second layer can change the answer
 
-Add a leading component at $z_*-d$ with initial heat parameter $b s$ and amplitude multiplier $a$ using the original normalizer. The target is always the original layer. The first challenge uses $(d,b,a)=(0.12,1,0.4)$. Outer history places the center within 0.01 of the leading layer in 482 cases. It estimates the target $s$ within 10% in 492 cases yet records **14 center hits**. Budgeting for the full arc recovers 498 at mean effort 1,892, with 470 sample hits.
+Add a leading component at $z_{\star}-d$ with initial heat parameter $b s$ and amplitude multiplier $a$ using the original normalizer. The target is always the original layer. The first challenge uses $(d,b,a)=(0.12,1,0.4)$. Outer history places the center within 0.01 of the leading layer in 482 cases. It estimates the target $s$ within 10% in 492 cases yet records **14 center hits**. Budgeting for the full arc recovers 498 at mean effort 1,892, with 470 sample hits.
 
 A fresh batch uses $d=0.09,a=0.6$ and varies $b$. Each row has the same 512 target draws. Maximum speed gets 493 center and 471 sample hits throughout.
 

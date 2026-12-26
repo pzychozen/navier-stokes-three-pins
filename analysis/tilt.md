@@ -94,10 +94,10 @@ For a small positive s, use
 
 $$
 c_s=(K_{2s}(0)-1)^{-1/2},\qquad
-u_s=(c_s[K_{s+\nu t}(z-z_*)-1],0,0).
+u_s=(c_s[K_{s+\nu t}(z-z_{\star})-1],0,0).
 $$
 
-Divergence and transport vanish because the field is independent of x and has only an x component. It solves the unforced equations exactly. The mean is zero. Orthogonality gives $\langle(K_s-1)^2\rangle=K_{2s}(0)-1$, fixing the initial mean squared speed at one. Hence $c_s\sim(2s/\pi)^{1/4}$. The central image on $|z-z_*|\leq\sqrt{s}$ alone proves
+Divergence and transport vanish because the field is independent of x and has only an x component. It solves the unforced equations exactly. The mean is zero. Orthogonality gives $\langle(K_s-1)^2\rangle=K_{2s}(0)-1$, fixing the initial mean squared speed at one. Hence $c_s\sim(2s/\pi)^{1/4}$. The central image on $|z-z_{\star}|\leq\sqrt{s}$ alone proves
 
 $$
 \|u_s(0)\|_3\geq(\sqrt{s}/\pi)^{1/3} c_s
@@ -128,7 +128,7 @@ For the derivative, bound $k e^{-a_0 k^2}$ by the integral of $(x+1)e^{-a_0x^2}$
 
 ### Reaching the right height too late
 
-We set $z_*=1/2$, $\nu=0.1$ and $H=1$. The full swing starts horizontal. For $0\leq t\leq 1/256$ with unit period, $|z|\leq(\sqrt{3}/2)6\pi^2 t<1/4$ so $d=1/4$ works. The first intersection of B with the layer center occurs at about 0.010704 turns. The second clock is supplied the width and takes period $s/\nu$. Both read the center exactly at the crossing. The table reports the fraction of the initial peak remaining at that crossing.
+We set $z_{\star}=1/2$, $\nu=0.1$ and $H=1$. The full swing starts horizontal. For $0\leq t\leq 1/256$ with unit period, $|z|\leq(\sqrt{3}/2)6\pi^2 t<1/4$ so $d=1/4$ works. The first intersection of B with the layer center occurs at about 0.010704 turns. The second clock is supplied the width and takes period $s/\nu$. Both read the center exactly at the crossing. The table reports the fraction of the initial peak remaining at that crossing.
 
 | Width parameter √s | Initial L³ at least | Fixed period | Width supplied |
 |---:|---:|---:|---:|
@@ -140,7 +140,7 @@ We set $z_*=1/2$, $\nu=0.1$ and $H=1$. The full swing starts horizontal. For $0\
 
 The first-turn peak gradient rises from 36.78 to 71.86 in the first narrowing, then falls through 43.77 to 0.087 in the thinnest case. These are sampled maxima with local refinement. The separate analytic upper bounds cover all times. See [all nine cases](tilt_heat.csv).
 
-For crossing fraction $\tau_*$ and period T, the ratio is exactly $(K_{s+\nu T\tau_*}(0)-1)/(K_s(0)-1)$. As $s\downarrow 0$ it tends to zero at fixed T. With $T=s/\nu$ it tends to $1/\sqrt{1+\tau_*}$. The price at width 1/16,384 is a factor of **26,843,545.6** in angular speed. This control uses the true s and ideal crossing timing. It cannot establish that an observer can infer an unseen width soon enough.
+For crossing fraction $\tau_{\star}$ and period T, the ratio is exactly $(K_{s+\nu T\tau_{\star}}(0)-1)/(K_s(0)-1)$. As $s\downarrow 0$ it tends to zero at fixed T. With $T=s/\nu$ it tends to $1/\sqrt{1+\tau_{\star}}$. The price at width 1/16,384 is a factor of **26,843,545.6** in angular speed. This control uses the true s and ideal crossing timing. It cannot establish that an observer can infer an unseen width soon enough.
 
 ## 5. What angular coverage could buy
 
