@@ -34,6 +34,8 @@ jobs:
           node examples/test.mjs
           node examples/spin-test.mjs
           node examples/sweep-test.mjs
+          node examples/tilt-test.mjs
+          node examples/clock-test.mjs
 
   fluid:
     runs-on: ubuntu-24.04
@@ -52,6 +54,8 @@ jobs:
           .venv/bin/python analysis/layers.py
           .venv/bin/python analysis/history.py
           .venv/bin/python analysis/sweep.py
+          .venv/bin/python analysis/tilt.py
+          .venv/bin/python analysis/clock.py
           .venv/bin/python analysis/water_scan.py
       - name: Replay three periodic studies against the recorded data
         env:

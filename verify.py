@@ -54,7 +54,19 @@ def main():
                 "ThreePins.Blind.cubic_scaling", "ThreePins.Blind.invisible_concentration",
                 "ThreePins.Blind.preserves_divergence", "ThreePins.Radial.match_across_zero",
                 "ThreePins.Tail.boundary_lower_bound", "ThreePins.Tail.no_flat_boundary",
-                "ThreePins.Tail.no_flat_power"}
+                "ThreePins.Tail.no_flat_power",
+                "ThreePins.TiltBlind.all_tips_in_band", "ThreePins.TiltBlind.invisible_all_tips",
+                "ThreePins.TiltTrace.missed_concentration", "ThreePins.TiltTrace.patch_divergence",
+                "ThreePins.TiltHeat.flow_momentum", "ThreePins.TiltHeat.slope_bound",
+                "ThreePins.TiltQuadrature.full_amplitude_limit", "ThreePins.TiltQuadrature.weighted_limit",
+                "ThreePins.ScaleClock.recovery", "ThreePins.ScaleClock.width_error",
+                "ThreePins.ScaleClock.ambiguity", "ThreePins.ScaleClock.center_error",
+                "ThreePins.ClockBudget.any_schedule_tends_zero", "ThreePins.ClockBudget.late_feasible_iff",
+                "ThreePins.ClockContrast.adaptive_obstruction", "ThreePins.ClockContrast.measured_certificate",
+                "ThreePins.PeriodicCap.fixed_cap", "ThreePins.PeriodicCap.subcritical_peak",
+                "ThreePins.PeriodicCap.inverse_width_floor",
+                "ThreePins.ClockEffort.capped_effort", "ThreePins.ClockEffort.capped_with_reserve",
+                "ThreePins.ClockEffort.periodic_schedule"}
     if not required.issubset(names) or len(set(names)) != len(names):
         raise SystemExit("Missing principal theorem or duplicate entries")
     with tempfile.TemporaryDirectory() as folder:

@@ -18,3 +18,12 @@ import ThreePins.Stack
 import ThreePins.Tail
 import ThreePins.Radial
 import ThreePins.Blind
+import ThreePins.TiltBlind
+import ThreePins.TiltTrace
+import ThreePins.TiltHeat
+import ThreePins.TiltQuadrature
+import ThreePins.ScaleClock
+import ThreePins.ClockBudget
+import ThreePins.ClockContrast
+import ThreePins.PeriodicCap
+import ThreePins.ClockEffort

@@ -1,4 +1,4 @@
-# Lean proof index · 235 theorems in 20 modules
+# Lean proof index · 345 theorems in 29 modules
 
 Each link opens the declaration with its assumptions. [Verification](verify.py) builds the project and checks each declaration for dependencies outside `propext`, `Classical.choice` and `Quot.sound`. See [scope and remaining steps](README.md#verification).
 
@@ -17,6 +17,18 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 ## [Blind](ThreePins/Blind.lean) · 11
 
 [`speed_smul`](ThreePins/Blind.lean#L31) · [`scaling`](ThreePins/Blind.lean#L36) · [`fixed_energy`](ThreePins/Blind.lean#L46) · [`cubic_scaling`](ThreePins/Blind.lean#L52) · [`positive_moment`](ThreePins/Blind.lean#L60) · [`clearance`](ThreePins/Blind.lean#L78) · [`blind_near`](ThreePins/Blind.lean#L89) · [`blind_gradient`](ThreePins/Blind.lean#L101) · [`invisible_concentration`](ThreePins/Blind.lean#L115) · [`scaled_gradient`](ThreePins/Blind.lean#L140) · [`preserves_divergence`](ThreePins/Blind.lean#L162)
+
+## [ClockBudget](ThreePins/ClockBudget.lean) · 14
+
+[`step_schedule`](ThreePins/ClockBudget.lean#L26) · [`continuous_schedule`](ThreePins/ClockBudget.lean#L36) · [`cap_attained`](ThreePins/ClockBudget.lean#L46) · [`center_ratio`](ThreePins/ClockBudget.lean#L58) · [`fraction_antitone`](ThreePins/ClockBudget.lean#L67) · [`deadline_positive`](ThreePins/ClockBudget.lean#L73) · [`threshold_iff`](ThreePins/ClockBudget.lean#L79) · [`arrival_bound`](ThreePins/ClockBudget.lean#L86) · [`earliest_tends_zero`](ThreePins/ClockBudget.lean#L91) · [`any_schedule_tends_zero`](ThreePins/ClockBudget.lean#L101) · [`late_feasible_iff`](ThreePins/ClockBudget.lean#L112) · [`critical_speed`](ThreePins/ClockBudget.lean#L129) · [`inverse_width`](ThreePins/ClockBudget.lean#L139) · [`subcritical_speed`](ThreePins/ClockBudget.lean#L148)
+
+## [ClockContrast](ThreePins/ClockContrast.lean) · 11
+
+[`log_error`](ThreePins/ClockContrast.lean#L28) · [`excess_floor`](ThreePins/ClockContrast.lean#L46) · [`subtracted_error`](ThreePins/ClockContrast.lean#L52) · [`common_baseline`](ThreePins/ClockContrast.lean#L65) · [`robust_contrast`](ThreePins/ClockContrast.lean#L93) · [`measured_certificate`](ThreePins/ClockContrast.lean#L116) · [`sign_certificate`](ThreePins/ClockContrast.lean#L128) · [`profile_contrast`](ThreePins/ClockContrast.lean#L153) · [`opposite_profiles`](ThreePins/ClockContrast.lean#L164) · [`one_estimate`](ThreePins/ClockContrast.lean#L185) · [`adaptive_obstruction`](ThreePins/ClockContrast.lean#L197)
+
+## [ClockEffort](ThreePins/ClockEffort.lean) · 9
+
+[`prefix_cost`](ThreePins/ClockEffort.lean#L36) · [`weighted_cauchy`](ThreePins/ClockEffort.lean#L42) · [`arrival_floor`](ThreePins/ClockEffort.lean#L51) · [`cap_floor`](ThreePins/ClockEffort.lean#L60) · [`capped_effort`](ThreePins/ClockEffort.lean#L68) · [`reserve_cost`](ThreePins/ClockEffort.lean#L79) · [`capped_with_reserve`](ThreePins/ClockEffort.lean#L94) · [`subcritical_effort`](ThreePins/ClockEffort.lean#L108) · [`periodic_schedule`](ThreePins/ClockEffort.lean#L125)
 
 ## [Gradient](ThreePins/Gradient.lean) · 6
 
@@ -38,6 +50,10 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 
 [`same_plane`](ThreePins/Matched.lean#L28) · [`center_derivatives`](ThreePins/Matched.lean#L33) · [`exact_rate`](ThreePins/Matched.lean#L56) · [`opposite_rates`](ThreePins/Matched.lean#L61) · [`center_values`](ThreePins/Matched.lean#L81) · [`factor_velocity`](ThreePins/Matched.lean#L99) · [`matching_gradient`](ThreePins/Matched.lean#L104) · [`smooth_velocity`](ThreePins/Matched.lean#L122) · [`divergence_free`](ThreePins/Matched.lean#L129) · [`integrable_weight`](ThreePins/Matched.lean#L181) · [`weight_integral`](ThreePins/Matched.lean#L188) · [`integrable_moment`](ThreePins/Matched.lean#L196) · [`normalized_moment`](ThreePins/Matched.lean#L207) · [`both_moments`](ThreePins/Matched.lean#L233) · [`speed_difference`](ThreePins/Matched.lean#L241) · [`radial_factor`](ThreePins/Matched.lean#L258) · [`ray_cancellation`](ThreePins/Matched.lean#L272) · [`weighted_ray`](ThreePins/Matched.lean#L297) · [`inclined_recovery`](ThreePins/Matched.lean#L324)
 
+## [PeriodicCap](ThreePins/PeriodicCap.lean) · 11
+
+[`majorant`](ThreePins/PeriodicCap.lean#L28) · [`geometric`](ThreePins/PeriodicCap.lean#L37) · [`convergence`](ThreePins/PeriodicCap.lean#L42) · [`positive`](ThreePins/PeriodicCap.lean#L45) · [`upper`](ThreePins/PeriodicCap.lean#L49) · [`lower`](ThreePins/PeriodicCap.lean#L64) · [`compare`](ThreePins/PeriodicCap.lean#L96) · [`subcritical_peak`](ThreePins/PeriodicCap.lean#L106) · [`fixed_cap`](ThreePins/PeriodicCap.lean#L123) · [`reverse_compare`](ThreePins/PeriodicCap.lean#L133) · [`inverse_width_floor`](ThreePins/PeriodicCap.lean#L144)
+
 ## [Quadrature](ThreePins/Quadrature.lean) · 17
 
 [`quad_moment`](ThreePins/Quadrature.lean#L39) · [`quartic_moment`](ThreePins/Quadrature.lean#L48) · [`mean_first`](ThreePins/Quadrature.lean#L94) · [`mean_third`](ThreePins/Quadrature.lean#L106) · [`tilted_recovery`](ThreePins/Quadrature.lean#L125) · [`tilt_iff`](ThreePins/Quadrature.lean#L134) · [`rotate_dot`](ThreePins/Quadrature.lean#L148) · [`rigid_frame`](ThreePins/Quadrature.lean#L158) · [`rigid_tilt`](ThreePins/Quadrature.lean#L171) · [`six_error`](ThreePins/Quadrature.lean#L196) · [`scan_error`](ThreePins/Quadrature.lean#L240) · [`scan_limit`](ThreePins/Quadrature.lean#L275) · [`projection_error`](ThreePins/Quadrature.lean#L295) · [`centered_error`](ThreePins/Quadrature.lean#L304) · [`noisy_scan_error`](ThreePins/Quadrature.lean#L318) · [`component_projection`](ThreePins/Quadrature.lean#L374) · [`both_pins_limit`](ThreePins/Quadrature.lean#L399)
@@ -49,6 +65,10 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 ## [Return](ThreePins/Return.lean) · 7
 
 [`advect_radius`](ThreePins/Return.lean#L23) · [`transport_top`](ThreePins/Return.lean#L28) · [`swirl_top`](ThreePins/Return.lean#L32) · [`radial_identity`](ThreePins/Return.lean#L36) · [`boundary_derivative`](ThreePins/Return.lean#L48) · [`flat_from_limits`](ThreePins/Return.lean#L63) · [`obstruction`](ThreePins/Return.lean#L92)
+
+## [ScaleClock](ThreePins/ScaleClock.lean) · 13
+
+[`log_slope`](ThreePins/ScaleClock.lean#L40) · [`signal_line`](ThreePins/ScaleClock.lean#L53) · [`solve`](ThreePins/ScaleClock.lean#L68) · [`recovery`](ThreePins/ScaleClock.lean#L78) · [`parallel_lines`](ThreePins/ScaleClock.lean#L88) · [`intersection`](ThreePins/ScaleClock.lean#L96) · [`error_identity`](ThreePins/ScaleClock.lean#L105) · [`gap_bound`](ThreePins/ScaleClock.lean#L118) · [`width_error`](ThreePins/ScaleClock.lean#L132) · [`center_error`](ThreePins/ScaleClock.lean#L155) · [`slope_error`](ThreePins/ScaleClock.lean#L180) · [`line_fits`](ThreePins/ScaleClock.lean#L195) · [`ambiguity`](ThreePins/ScaleClock.lean#L219)
 
 ## [Spin](ThreePins/Spin.lean) · 19
 
@@ -69,6 +89,22 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 ## [Tail](ThreePins/Tail.lean) · 7
 
 [`angle_derivative`](ThreePins/Tail.lean#L32) · [`speed_bound`](ThreePins/Tail.lean#L42) · [`interval_bound`](ThreePins/Tail.lean#L58) · [`no_positive_tail`](ThreePins/Tail.lean#L78) · [`boundary_lower_bound`](ThreePins/Tail.lean#L105) · [`no_flat_boundary`](ThreePins/Tail.lean#L154) · [`no_flat_power`](ThreePins/Tail.lean#L171)
+
+## [TiltBlind](ThreePins/TiltBlind.lean) · 13
+
+[`horizontal_pin`](ThreePins/TiltBlind.lean#L30) · [`pin_square`](ThreePins/TiltBlind.lean#L34) · [`rotated_product`](ThreePins/TiltBlind.lean#L39) · [`frame_product`](ThreePins/TiltBlind.lean#L49) · [`radius`](ThreePins/TiltBlind.lean#L57) · [`height_bound`](ThreePins/TiltBlind.lean#L62) · [`all_tips_in_band`](ThreePins/TiltBlind.lean#L73) · [`polar_distance`](ThreePins/TiltBlind.lean#L77) · [`sharp_clearance`](ThreePins/TiltBlind.lean#L84) · [`sup_le_speed`](ThreePins/TiltBlind.lean#L95) · [`zero_near_band`](ThreePins/TiltBlind.lean#L103) · [`zero_gradient`](ThreePins/TiltBlind.lean#L115) · [`invisible_all_tips`](ThreePins/TiltBlind.lean#L130)
+
+## [TiltHeat](ThreePins/TiltHeat.lean) · 12
+
+[`kernel_dz`](ThreePins/TiltHeat.lean#L30) · [`kernel_dzz`](ThreePins/TiltHeat.lean#L38) · [`kernel_da`](ThreePins/TiltHeat.lean#L47) · [`heat_identity`](ThreePins/TiltHeat.lean#L61) · [`exp_first`](ThreePins/TiltHeat.lean#L66) · [`exp_second`](ThreePins/TiltHeat.lean#L71) · [`kernel_bound`](ThreePins/TiltHeat.lean#L77) · [`slope_bound`](ThreePins/TiltHeat.lean#L87) · [`flow_gradient`](ThreePins/TiltHeat.lean#L105) · [`flow_divergence`](ThreePins/TiltHeat.lean#L114) · [`flow_laplacian`](ThreePins/TiltHeat.lean#L117) · [`flow_momentum`](ThreePins/TiltHeat.lean#L128)
+
+## [TiltQuadrature](ThreePins/TiltQuadrature.lean) · 17
+
+[`continuous_law`](ThreePins/TiltQuadrature.lean#L24) · [`alternating_law`](ThreePins/TiltQuadrature.lean#L28) · [`bias`](ThreePins/TiltQuadrature.lean#L52) · [`interleaved_exact`](ThreePins/TiltQuadrature.lean#L59) · [`balance_iff`](ThreePins/TiltQuadrature.lean#L65) · [`opposite_heights`](ThreePins/TiltQuadrature.lean#L72) · [`level_and_inclined`](ThreePins/TiltQuadrature.lean#L79) · [`group_error`](ThreePins/TiltQuadrature.lean#L102) · [`interleaved_error`](ThreePins/TiltQuadrature.lean#L132) · [`interleaved_limit`](ThreePins/TiltQuadrature.lean#L144) · [`weighted_mean_third`](ThreePins/TiltQuadrature.lean#L169) · [`weighted_recovery`](ThreePins/TiltQuadrature.lean#L183) · [`full_amplitude`](ThreePins/TiltQuadrature.lean#L192) · [`weighted_error`](ThreePins/TiltQuadrature.lean#L205) · [`weighted_limit`](ThreePins/TiltQuadrature.lean#L224) · [`upright_frame`](ThreePins/TiltQuadrature.lean#L243) · [`full_amplitude_limit`](ThreePins/TiltQuadrature.lean#L266)
+
+## [TiltTrace](ThreePins/TiltTrace.lean) · 10
+
+[`sphere_escape`](ThreePins/TiltTrace.lean#L23) · [`gap_at_radius`](ThreePins/TiltTrace.lean#L35) · [`finite_slice`](ThreePins/TiltTrace.lean#L52) · [`tilting_gap`](ThreePins/TiltTrace.lean#L64) · [`monotone_sweep`](ThreePins/TiltTrace.lean#L76) · [`sup_le_euclidean`](ThreePins/TiltTrace.lean#L90) · [`patch_moment`](ThreePins/TiltTrace.lean#L102) · [`patch_divergence`](ThreePins/TiltTrace.lean#L106) · [`patch_near`](ThreePins/TiltTrace.lean#L116) · [`missed_concentration`](ThreePins/TiltTrace.lean#L132)
 
 ## [Timing](ThreePins/Timing.lean) · 7
 

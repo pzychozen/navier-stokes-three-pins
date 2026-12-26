@@ -25,6 +25,20 @@ A continuously shrinking spiral can separate the matched shells. A second pair a
 
 **What can still go unseen?** For any positive error tolerance, [the verified periodic example](ThreePins/GradientGap.lean) has identical planar velocities and gradients closer than that tolerance for all time, yet allows an arbitrarily large difference in the initial cubed L³ integrals. A separate localized example avoids both tilted cones. The angular bound in Sections 14–16 identifies the missing information.
 
+## What if the frame rocks while it shrinks?
+
+[Continuous tilt study](analysis/tilt.md) · [Rocking probe](examples/tilt.html) · [Local controls](analysis/tilt.csv) · [Live layers](analysis/tilt_heat.csv)
+
+A moving tilt separates horizontal from vertical spin curvature. At full swing, assigning 11/12 of the weight to the level group and 1/12 to the steep group recovers the local Laplacian in the frozen limit. Tilting about one pin leaves polar caps. Even freely turning tips miss an open region during a finite number of strictly monotone passes. A separate exact shear shows how a narrow layer can spread before a tip arrives.
+
+## Can the inner clock choose its own speed?
+
+[Adaptive speed study](analysis/clock.md) · [Two-clock replay](examples/clock.html) · [Results](analysis/clock_summary.csv) · [Trial data](analysis/clock_cases.csv)
+
+The outer tip measures the approaching shear. The inner clock uses an estimated diffusion time to decide when to slow down. In 512 single-layer cases, budgeting time for the whole search arc preserved 472 sampled hits at 44.66% lower mean quadratic effort than always moving at the speed ceiling. A fixed speed at the same mean effort gave 441 hits. A wider leading layer can fool the estimate.
+
+The [effort limit](ThreePins/ClockEffort.lean) also applies to adaptive schedules. If the target is a fixed distance away and the squared layer scale times the total quadratic effort tends to zero, the fraction of the periodic peak remaining at arrival tends to zero. This result limits what the probe can observe.
+
 ## Paper I · The result in one equation
 
 [Read the local derivation online](paper/paper.md)
@@ -46,9 +60,11 @@ For a forward displacement the signed step is $h$. For the opposite displacement
 
 **Scope.** The theorem recovers a local derivative in a limit. At fixed nonzero radii even perfect data can conceal opposite stretching signs. The result is kinematic and applies to smooth incompressible Navier-Stokes flows at a given time. This project makes no claim to settle [global existence or breakdown](https://www.claymath.org/library/monographs/MPPc.pdf#page=64) or to reproduce [OpenAI's forced-flow construction](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
 
-## Explore the four offline experiments
+## Explore the six offline experiments
 
-Download the [repository ZIP](https://github.com/pzychozen/navier-stokes-three-pins/archive/refs/heads/main.zip), extract it and open the HTML files in a browser. Keep the adjacent JavaScript files in place. All four work offline. The Tri-Octagon application is linked above and is optional.
+Download the [repository ZIP](https://github.com/pzychozen/navier-stokes-three-pins/archive/refs/heads/main.zip), extract it and open the HTML files in a browser. Keep the adjacent JavaScript files in place. All six work offline. The Tri-Octagon application is linked above and is optional.
+
+In **[Two clocks](examples/clock.html)** choose case 485 with the distractor. Compare Outer history and Guard at the decision. Case 367 shows what falls between samples. **[Continuous tilt](examples/tilt.html)** lets you explore the rocking law and the effect of changing the layer thickness.
 
 In **[Moving pins](examples/sweep.html)** compare a frozen field with the live shear. Repeat with synchronized radii to see how timing changes the sign of the estimate.
 
@@ -85,8 +101,17 @@ In **[Three-pin sampling](examples/index.html)** try these checks.
 | [Angular](ThreePins/Angular.lean) | Weighted meridian and integrated cubic estimates, finite scale convolution |
 | [Stack](ThreePins/Stack.lean) | Infinite convolution on all integer scales for cube-summable input |
 | [Blind](ThreePins/Blind.lean) | Hidden localized fields, divergence preservation and concentration at fixed energy |
+| [TiltQuadrature](ThreePins/TiltQuadrature.lean) | Weighted six-bearing groups, full swing and the local limit |
+| [TiltBlind](ThreePins/TiltBlind.lean) | Polar clearance and a compact concentration missed by every hinged pose |
+| [TiltTrace](ThreePins/TiltTrace.lean) | Open sets missed even under free rotation on a strictly monotone pass |
+| [TiltHeat](ThreePins/TiltHeat.lean) | Heat identity, off-center bounds and unforced shear for a single Gaussian image |
+| [ScaleClock](ThreePins/ScaleClock.lean) | Inversion from two log slopes, ambiguity and conditional error bounds |
+| [ClockContrast](ThreePins/ClockContrast.lean) | Background subtraction, sign stability and an adaptive quantization obstruction |
+| [ClockBudget](ThreePins/ClockBudget.lean) | Speed limits, Gaussian deadlines and late decisions |
+| [PeriodicCap](ThreePins/PeriodicCap.lean) | Fourier series convergence and the critical speed scale for peak retention |
+| [ClockEffort](ThreePins/ClockEffort.lean) | Travel cost, reserve cost and periodic peak loss under insufficient effort |
 
-**[235 Lean theorems in 20 modules](PROOFS.md)**. The first two editions contained 64 statements. This release adds 171, including extensions to the earlier radial and scale arguments. Each index entry links to the exact hypotheses. The audit checks the index against the sources. Regenerate it with `python verify.py --write-index` when you edit the proofs.
+**[345 Lean theorems in 29 modules](PROOFS.md)**. The three papers reached 235 statements. The tilt study adds 52 and the speed study adds 58. Identification of the periodic heat-kernel representations and the spherical coverage bound remain written derivations. Each index entry links to the exact hypotheses. The audit checks the index against the sources. Regenerate it with `python verify.py --write-index` when you edit the proofs.
 
 **What remains open?** The radial results start from reduced equations. The full reduction from the PDE, parts of the whole-space integral arguments and the conversion from smoothness to the scan's Taylor bounds remain written proofs. Neither the manuscripts nor Lean establish a uniform bound for general three-dimensional evolution. The numerical experiments supply additional checks.
 
@@ -97,11 +122,13 @@ python verify.py --fetch
 node examples/test.mjs
 node examples/spin-test.mjs
 node examples/sweep-test.mjs
+node examples/tilt-test.mjs
+node examples/clock-test.mjs
 ```
 
 The Lean audit accepts the standard principles propext, Classical.choice and Quot.sound. The numerical suite checks 1,200 gradient cases, six polynomial steps and 99 radius ratios.
 
-### Reproduce Papers II and III
+### Reproduce Papers II and III and the clock studies
 
 In an isolated Python environment run the following commands from the repository root. The full simulations check the recorded CSV values with floating-point tolerances. Reduce the worker count on smaller machines. The pinned PDF rendering dependencies are included.
 
@@ -111,6 +138,8 @@ python analysis/check.py
 python analysis/layers.py
 python analysis/history.py
 python analysis/sweep.py
+python analysis/tilt.py
+python analysis/clock.py
 python analysis/water_scan.py
 python simulation/test_vortices.py
 python simulation/twins.py --workers 2
