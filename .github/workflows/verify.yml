@@ -36,6 +36,10 @@ jobs:
           node examples/sweep-test.mjs
           node examples/tilt-test.mjs
           node examples/clock-test.mjs
+          node examples/seeds-test.mjs
+          node --check examples/torus-view.js
+          node --check examples/torus.js
+          node examples/torus-test.mjs
 
   fluid:
     runs-on: ubuntu-24.04
@@ -56,6 +60,8 @@ jobs:
           .venv/bin/python analysis/sweep.py
           .venv/bin/python analysis/tilt.py
           .venv/bin/python analysis/clock.py
+          .venv/bin/python analysis/seeds.py
+          .venv/bin/python analysis/torus_spin.py
           .venv/bin/python analysis/water_scan.py
       - name: Replay three periodic studies against the recorded data
         env:

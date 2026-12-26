@@ -66,7 +66,11 @@ def main():
                 "ThreePins.PeriodicCap.fixed_cap", "ThreePins.PeriodicCap.subcritical_peak",
                 "ThreePins.PeriodicCap.inverse_width_floor",
                 "ThreePins.ClockEffort.capped_effort", "ThreePins.ClockEffort.capped_with_reserve",
-                "ThreePins.ClockEffort.periodic_schedule"}
+                "ThreePins.ClockEffort.periodic_schedule",
+                "ThreePins.SeedLane.for_every_phase", "ThreePins.SeedLane.missed_C",
+                "ThreePins.SeedLane.radius_at_step", "ThreePins.SeedLane.impossible_pair",
+                "ThreePins.TorusSpin.alias_turns", "ThreePins.TorusSpin.distinct_bearings",
+                "ThreePins.TorusSpin.joint_limit"}
     if not required.issubset(names) or len(set(names)) != len(names):
         raise SystemExit("Missing principal theorem or duplicate entries")
     with tempfile.TemporaryDirectory() as folder:

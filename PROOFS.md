@@ -1,4 +1,4 @@
-# Lean proof index · 345 theorems in 29 modules
+# Lean proof index · 371 theorems in 31 modules
 
 Each link opens the declaration with its assumptions. [Verification](verify.py) builds the project and checks each declaration for dependencies outside `propext`, `Classical.choice` and `Quot.sound`. See [scope and remaining steps](README.md#verification).
 
@@ -70,6 +70,10 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 
 [`log_slope`](ThreePins/ScaleClock.lean#L40) · [`signal_line`](ThreePins/ScaleClock.lean#L53) · [`solve`](ThreePins/ScaleClock.lean#L68) · [`recovery`](ThreePins/ScaleClock.lean#L78) · [`parallel_lines`](ThreePins/ScaleClock.lean#L88) · [`intersection`](ThreePins/ScaleClock.lean#L96) · [`error_identity`](ThreePins/ScaleClock.lean#L105) · [`gap_bound`](ThreePins/ScaleClock.lean#L118) · [`width_error`](ThreePins/ScaleClock.lean#L132) · [`center_error`](ThreePins/ScaleClock.lean#L155) · [`slope_error`](ThreePins/ScaleClock.lean#L180) · [`line_fits`](ThreePins/ScaleClock.lean#L195) · [`ambiguity`](ThreePins/ScaleClock.lean#L219)
 
+## [SeedLane](ThreePins/SeedLane.lean) · 20
+
+[`raw_length`](ThreePins/SeedLane.lean#L33) · [`unit_lane`](ThreePins/SeedLane.lean#L37) · [`vertical_square`](ThreePins/SeedLane.lean#L43) · [`z_band_of_unit`](ThreePins/SeedLane.lean#L47) · [`vertical_lanes`](ThreePins/SeedLane.lean#L53) · [`missed_C`](ThreePins/SeedLane.lean#L62) · [`balanced_square`](ThreePins/SeedLane.lean#L69) · [`balanced_bound`](ThreePins/SeedLane.lean#L78) · [`balanced_lanes`](ThreePins/SeedLane.lean#L87) · [`for_every_phase`](ThreePins/SeedLane.lean#L94) · [`flight_law`](ThreePins/SeedLane.lean#L110) · [`positive_reach`](ThreePins/SeedLane.lean#L121) · [`radius_at_step`](ThreePins/SeedLane.lean#L126) · [`flight_vertical`](ThreePins/SeedLane.lean#L136) · [`three_terms`](ThreePins/SeedLane.lean#L144) · [`lane_separation`](ThreePins/SeedLane.lean#L155) · [`tip_unit`](ThreePins/SeedLane.lean#L177) · [`frame_separation`](ThreePins/SeedLane.lean#L181) · [`chord_dot`](ThreePins/SeedLane.lean#L205) · [`impossible_pair`](ThreePins/SeedLane.lean#L215)
+
 ## [Spin](ThreePins/Spin.lean) · 19
 
 [`velocity_spatial`](ThreePins/Spin.lean#L51) · [`velocity_laplacian`](ThreePins/Spin.lean#L62) · [`pressure_partial`](ThreePins/Spin.lean#L67) · [`velocity_time`](ThreePins/Spin.lean#L82) · [`velocity_trace`](ThreePins/Spin.lean#L90) · [`momentum_residual`](ThreePins/Spin.lean#L95) · [`momentum_iff`](ThreePins/Spin.lean#L106) · [`velocity_curl`](ThreePins/Spin.lean#L121) · [`pin_strain`](ThreePins/Spin.lean#L128) · [`enstrophy_rate`](ThreePins/Spin.lean#L134) · [`radial_rate`](ThreePins/Spin.lean#L141) · [`radius_spin_derivative`](ThreePins/Spin.lean#L149) · [`angular_momentum`](ThreePins/Spin.lean#L158) · [`singular_rates`](ThreePins/Spin.lean#L180) · [`singular_solution`](ThreePins/Spin.lean#L193) · [`singular_limit`](ThreePins/Spin.lean#L202) · [`speed_squared`](ThreePins/Spin.lean#L214) · [`unit_periodic_iff`](ThreePins/Spin.lean#L221) · [`finite_energy_iff`](ThreePins/Spin.lean#L236)
@@ -109,6 +113,10 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 ## [Timing](ThreePins/Timing.lean) · 7
 
 [`persistent_bias`](ThreePins/Timing.lean#L24) · [`simultaneous`](ThreePins/Timing.lean#L34) · [`reading_error`](ThreePins/Timing.lean#L45) · [`timed_bound`](ThreePins/Timing.lean#L69) · [`sharp_noise`](ThreePins/Timing.lean#L87) · [`noise_attained`](ThreePins/Timing.lean#L105) · [`parabolic_limit`](ThreePins/Timing.lean#L116)
+
+## [TorusSpin](ThreePins/TorusSpin.lean) · 6
+
+[`alias_turns`](ThreePins/TorusSpin.lean#L19) · [`same_bearing`](ThreePins/TorusSpin.lean#L23) · [`return_iff`](ThreePins/TorusSpin.lean#L31) · [`distinct_bearings`](ThreePins/TorusSpin.lean#L35) · [`joint_budget`](ThreePins/TorusSpin.lean#L57) · [`joint_limit`](ThreePins/TorusSpin.lean#L64)
 
 ## [Twins](ThreePins/Twins.lean) · 7
 

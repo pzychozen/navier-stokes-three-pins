@@ -27,3 +27,5 @@ import ThreePins.ClockBudget
 import ThreePins.ClockContrast
 import ThreePins.PeriodicCap
 import ThreePins.ClockEffort
+import ThreePins.SeedLane
+import ThreePins.TorusSpin

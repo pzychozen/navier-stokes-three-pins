@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Pins · Seed 24</title>
+<style>
+:root{color-scheme:dark;--line:#283e51;--a:#63e4cf;--b:#ffbb79;--mut:#a6baca;--bg:#091421}
+*{box-sizing:border-box}body{margin:0;color:#eaf2fa;background:var(--bg);font:15px/1.52 "Segoe UI",system-ui,sans-serif}main,header{max-width:1160px;margin:auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:23px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font:clamp(33px,4.4vw,50px)/1.18 Georgia,serif;letter-spacing:-1px;margin:24px 0 10px}h2{font-size:21px;letter-spacing:-.4px}
+p{color:var(--mut);max-width:78ch}.tag{font-size:11px;letter-spacing:1.65px;font-weight:650;text-transform:uppercase;color:var(--a)}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;gap:20px;margin:23px 0}
+section{border:1px solid var(--line);background:#0e1d2c;border-radius:14px;overflow:hidden;min-width:0}aside{padding:20px 22px}
+canvas{width:100%;height:425px;display:block}#plot{height:215px;margin-top:14px}
+.controls{display:flex;gap:13px;align-items:center;flex-wrap:wrap;padding:14px 20px;background:#122537}
+label{font-size:13px;color:#d2dfea}button,select{width:auto;max-width:100%;font:inherit;color:#eef7fd;background:#152f45;border:1px solid #375067;border-radius:7px;padding:8px 11px;cursor:pointer}button:hover{border-color:var(--a)}
+#play{background:var(--a);color:#08232b;font-weight:650;min-width:82px}input{accent-color:var(--a);flex:1;min-width:65px;width:95px}
+b,output{font:600 16px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}output{min-width:55px}
+.data{display:flex;gap:15px;border-top:1px solid var(--line);padding-top:13px;margin:16px 0;flex-wrap:wrap}
+.data div{flex:1;min-width:92px}.data small{display:block;color:var(--mut);margin-bottom:4px}.data b{font-size:clamp(16px,2vw,21px)}
+.a{color:var(--a)}.b{color:var(--b)}.key{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--mut);flex-wrap:wrap;padding:6px}
+footer{font-size:13px;color:var(--mut);margin-bottom:32px}
+#cross{font-size:14px}.compact{font-size:14px;margin-top:8px}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:14px}main,header{padding-left:14px;padding-right:14px}canvas{height:345px}aside{padding:18px}header{font-size:13px}.controls{gap:9px;padding:12px}.tag{font-size:10px}.data{gap:7px}.data div{min-width:84px}.key{gap:10px}h2{font-size:19px}}
+
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+input[type=checkbox]{width:auto;min-width:0;vertical-align:middle}
+#launch{width:100%;margin-top:6px}#tick{font-size:14px}
+.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.tools label{margin-left:auto}
+#info{font-size:13px}@media(max-width:420px){#vectors td{font-size:11px;padding-left:0;padding-right:0}}table{border-collapse:collapse;width:100%;font:13px Consolas,monospace}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 2px}th{font:13px "Segoe UI",sans-serif;color:var(--mut)}
+td:first-child,th:first-child{text-align:left}.data{margin:12px 0}.data b{font-size:16px}
+.pill{font-size:12px;color:#b8cadd;background:#172e42;padding:5px 8px;border-radius:6px}
+#band{margin-bottom:22px}#band aside{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:center}
+@media(max-width:860px){#band aside{display:block}#band table{margin-top:10px}.tools{gap:6px}}
+</style></head>
+<body><header><span class="tag">Three pins &nbsp; / &nbsp; SeedWorld</span><a href="torus.html">Circulate on torus ↗</a></header>
+<main>
+<h1>Every seed starts at the center</h1>
+<p>Replay all 1,227 launches across 825 emission steps from seed 24. Drag to orbit the three lanes, or choose a launch to see its direction alongside the three Z measurements recorded at birth.</p>
+<div class="grid">
+<section>
+<div class="controls">
+<label>View &nbsp;<select id="view"><option value="cloud">Moving seeds</option><option value="sphere">All unit rays</option></select></label>
+<label>Blind caps &nbsp;<select id="axis"><option value="z">Vertical</option><option value="balanced">Balanced</option><option value="off">Off</option></select></label>
+<button id="reset">Reset view</button>
+</div>
+<canvas id="scene" tabindex="0" aria-label="Three-dimensional launch directions. Drag or use the arrow keys to orbit."></canvas>
+<div class="key" id="lanes"></div>
+<div class="controls">
+<button id="play">Play</button><button id="end">All born</button><input aria-label="Kernel step" type="range" min="0" value="0" id="time"><output id="tick"></output>
+<label><select aria-label="Playback rate" id="rate"><option value="12">12 / s</option><option value="60" selected>60 / s</option><option value="240">240 / s</option></select></label>
+</div>
+<aside><p id="description" class="compact"></p></aside>
+</section>
+<section><aside>
+<div class="tag">Selected launch &nbsp; / &nbsp; seed 24</div>
+<select id="launch" aria-label="Pick an individual emission"></select>
+<div class="tools"><button id="prev" aria-label="Previous emission">←</button><button id="next" aria-label="Next emission">→</button>
+<button id="birth">Birth</button><label><input type="checkbox" id="follow"> Follow latest</label></div>
+<div id="siblings" class="tools"></div>
+<div class="data">
+<div><small>Phase · rad</small><b id="phase"></b></div><div><small>J<sub>eff</sub></small><b id="jeff"></b></div><div><small>Radius</small><b id="radius"></b></div></div>
+<h2>Which way did it go?</h2>
+<p class="compact">The launch uses the channel and collective phase. Toggle the dashed Z directions to compare them with the solid launch ray.</p>
+<table><thead><tr><th>Unit vector</th><th>x</th><th>y</th><th>z</th><th>Raw |v|</th></tr></thead><tbody id="vectors"></tbody></table>
+<p class="compact" id="info"></p>
+</aside></section></div>
+<section id="band"><aside><div><div class="tag">All launches &nbsp; / &nbsp; direction test</div>
+<h2>Turn the axis, keep the seeds</h2>
+<p class="compact">The rocking probe cannot reach either polar cap where |d · n| &gt; √3 / 2. Matching directions overlap in the plot. Counts include every launch. A direction inside the band still needs the right radius and timing for a hit.</p></div>
+<table><thead><tr><th>In blind caps</th><th>A</th><th>B</th><th>C</th><th>Total</th></tr></thead><tbody id="counts"></tbody></table></aside></section>
+<footer>Optional external SeedWorld replay from the public Tri-Octagon run. Each seed starts at (0, 0, 0) with unit launch speed. Velocity is multiplied by 0.98 before each position update, starting at birth. The world uses Δt = 1 and zero drift. These particles have no feedback to the kernel and do not simulate fluid transport.</footer>
+</main>
+<script src="seed-data.js"></script><script src="seeds.js"></script><script>
+const $=id=>document.getElementById(id), S=SeedStudy, all=S.prepare(globalThis.SEED_DATA)
+const channels=['A','B','C'], hues=['#63e4cf','#ffbb79','#acafff'],vectors=['#feffef','#58b7ff','#ff8db4','#e3cb68']
+const canvas=$('scene'),g=canvas.getContext('2d'),π=Math.PI,last=all.at(-1).step
+const visible=[true,true,true,true]
+let yaw,pitch,frame,stamp,carry=0,selected=0,tick=225
+const siblingMap=new Map()
+for(const e of all){
+ if(!siblingMap.has(e.step))siblingMap.set(e.step,[])
+ siblingMap.get(e.step).push(e)
+ $('launch').add(new Option('#'+e.id+'   ·   Step '+e.step+'   ·   '+channels[e.channel],e.id-1))
+}
+$('time').max=last
+$('lanes').innerHTML=channels.map((c,j)=>'<span style="color:'+hues[j]+'">● '+c+' · +'+ 'XYZ'[j]+' · '+all.filter(e=>e.channel===j).length+'</span>').join('')
+function cells(head,items){return '<tr><td>'+head+'</td>'+items.map(v=>'<td>'+v+'</td>').join('')+'</tr>'}
+for(const [name,n] of [['Vertical',S.axes[2]],['Balanced',S.balanced]]){
+ const counts=S.tally(all,n)
+ $('counts').innerHTML+=cells(name,[...counts,counts.reduce((a,b)=>a+b)])
+}
+function select(i){
+ selected=i
+ const e=all[i],group=siblingMap.get(e.step)
+ $('launch').value=i
+ $('prev').disabled=!i;$('next').disabled=i===all.length-1
+ $('siblings').innerHTML='<span class="pill">'+(group.length===1?'Single launch':'Together at step '+e.step)+'</span>'
+ if(group.length>1)for(const other of group){
+   const btn=document.createElement('button')
+   btn.textContent=channels[other.channel]+' #'+other.id
+   btn.style.color=hues[other.channel]
+   if(other===e)btn.style.borderColor=hues[other.channel]
+   btn.onclick=()=>pick(other.id-1)
+   $('siblings').append(btn)
+ }
+ $('phase').textContent=e.phase.toFixed(5);$('jeff').textContent=e.J.toPrecision(5)
+ $('vectors').innerHTML=[e.ray,...e.vectors].map((v,k)=>{
+  const label=['Launch',...S.modes][k]
+  const name='<label style="color:'+vectors[k]+'">'+(k?'<input type="checkbox" data-vector="'+k+'" '+(visible[k]?'checked':'')+(v?'':' disabled')+'> ':'')+label+'</label>'
+  const raw=k?globalThis.SEED_DATA[i].slice(4+3*(k-1),7+3*(k-1)):e.ray
+  const norm=Math.hypot(...raw)
+  return cells(name,[...(v?v.map(x=>x.toFixed(3)):['—','—','—']),norm<.001||norm>1e3?norm.toExponential(1):norm.toFixed(3)])
+ }).join('')
+ $('info').textContent='At launch the ray is '+(Math.atan(.1)*180/π).toFixed(3)+'° from +'+ 'XYZ'[e.channel]+'. Unit arrows compare orientation only. A dash means the raw norm is at most 10⁻¹², below the direction threshold.'
+}
+$('vectors').onchange=evt=>{visible[evt.target.dataset.vector]=evt.target.checked;draw()}
+
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio||1
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+ }
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h)
+ const R=Math.min(w*.40,h*.411),cx=w/2,cy=h/2+4
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch)
+ function project([x,y,z],r=1){
+   const u=x*a+y*b
+   return [cx+R*r*(a*y-b*x),cy-R*r*(c*z-s*u),r*(u*c+z*s)]
+ }
+ function line(pts,color,width=1,dash=[]){
+   g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+   g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([])
+ }
+ function dot([x,y],size,col){
+   g.fillStyle=col;g.beginPath();g.arc(x,y,size,0,2*π);g.fill()
+ }
+ function text(str,x,y,col='#afc3d7',align='left'){
+   g.fillStyle=col;g.font='12px Segoe UI,sans-serif';g.textAlign=align;g.fillText(str,x,y)
+ }
+ function ring(f){return Array.from({length:129},(_,j)=>f(Math.cos(π*j/64),Math.sin(π*j/64)))}
+ const center=[cx,cy],e=all[selected],sphere=$('view').value==='sphere'
+ const glow=g.createRadialGradient(cx,cy,0,cx,cy,R)
+ glow.addColorStop(0,'#193044');glow.addColorStop(1,'#102337');dot(center,R,glow)
+ line(ring((x,y)=>[cx+x*R,cy-y*R]),'#344f68')
+ for(const plane of [(x,y)=>[x,y,0],(y,z)=>[0,y,z],(x,z)=>[x,0,z]])
+   line(ring((x,y)=>project(plane(x,y))),'#2c455b')
+ if($('axis').value!=='off'){
+   const vert=$('axis').value==='z', n=vert?S.axes[2]:S.balanced
+   const u=vert?S.axes[0]:S.unit([1,-1,0]),v=vert?S.axes[1]:S.unit([1,1,-2])
+   line([project(n,-1),project(n)],'#ff859983',1,[4,5])
+   for(const sign of [-1,1]){
+     for(let i=1;i<=4;i++){
+       const angle=π*i/24
+       const pts=ring((x,y)=>project(n.map((t,k)=>sign*t*Math.cos(angle)+Math.sin(angle)*(x*u[k]+y*v[k]))))
+       line(pts,i===4?'#f38498b0':'#f3849833',1,i===4?[]:[2,4])
+     }
+   }
+ }
+ S.axes.forEach((axis,j)=>{
+   line([center,project(axis)],hues[j]+'67')
+   const [x,y]=project(axis,1.18)
+   if(Math.hypot(x-cx,y-cy)>15)text(channels[j],x,y+4,hues[j],'center')
+ })
+ const points=[],sizes=[0,0,0]
+ for(const seed of all){
+   const emitted=seed.step<=tick
+   if(emitted)sizes[seed.channel]++
+   if(!emitted&&!sphere)continue
+   const pos=project(seed.ray,sphere?1:S.distance(seed,tick)/49)
+   points.push({seed,pos})
+   line([center,pos],hues[seed.channel]+(sphere?'09':'14'))
+ }
+ points.sort((a,b)=>a.pos[2]-b.pos[2])
+ for(const {seed,pos} of points)dot(pos,pos[2]<0?1.45:2,hues[seed.channel]+(pos[2]<0?'86':'c5'))
+ // Dashed direction glyphs are shorter to keep the endpoints distinguishable.
+ ;[e.ray,...e.vectors].forEach((v,j)=>{
+   if(!visible[j]||!v)return
+   const tip=project(v,j ? .67 : 1),color=vectors[j]
+   line([center,tip],color,j?1.75:1.25,j?[4,4]:[])
+   const angle=Math.atan2(tip[1]-cy,tip[0]-cx)
+   if(Math.hypot(tip[1]-cy,tip[0]-cx)>10){
+    for(const θ of [angle-.52,angle+.52])line([tip,[tip[0]-8*Math.cos(θ),tip[1]-8*Math.sin(θ)]],color,2)
+   }
+ })
+ dot(center,10,'#a0fff929');dot(center,3.6,'#edfdfb')
+ const pos=project(e.ray,sphere?1:S.distance(e,tick)/49)
+ g.beginPath();g.arc(pos[0],pos[1],7,0,π*2);g.lineWidth=1.7;g.strokeStyle='#fff';g.stroke()
+ dot(pos,4,hues[e.channel])
+ const total=sizes.reduce((a,b)=>a+b)
+ text(sphere?'ALL RAYS':'LAUNCHED',15,22);text(sphere?String(all.length):total+' / '+all.length,15,40,'#fff')
+ text($('axis').value==='off'?'CAPS OFF':'BLIND CAPS',w-15,22,'#f89bac','right')
+ text(['Vertical','Balanced',''][$('axis').selectedIndex],w-15,40,'#fff','right')
+ $('radius').textContent=S.distance(e,tick).toFixed(3)
+ $('description').textContent=sphere?'Unit sphere · All launch directions are shown, including future launches. The ring picks out the selected direction. The radius readout still follows the moving seed.':
+  'Moving cloud · The sphere has radius 49. The ring follows the selected seed. The white arrow marks its full direction. Launched · A '+sizes[0]+' · B '+sizes[1]+' · C '+sizes[2]+'.'
+ $('time').value=tick;$('tick').textContent='Step '+tick
+}
+function stop(){cancelAnimationFrame(frame);frame=null;$('play').textContent='Play'}
+function pick(i){
+ stop();$('follow').checked=false;select(i);tick=all[i].step;draw()
+}
+function advance(t){
+ tick=t
+ if(all[selected].step>t||$('follow').checked){
+   let j=0
+   while(j+1<all.length&&all[j+1].step<=t)j++
+   if(j!==selected)select(j)
+ }
+ draw()
+}
+$('play').onclick=()=>{
+ if(frame)return stop()
+ if(tick===last)advance(all[0].step)
+ stamp=performance.now();carry=0;$('play').textContent='Pause'
+ function loop(now){
+   carry+=Math.min(100,now-stamp)*Number($('rate').value)/1000;stamp=now
+   const delta=Math.floor(carry);carry-=delta
+   if(delta)advance(Math.min(last,tick+delta))
+   if(tick===last)return stop()
+   frame=requestAnimationFrame(loop)
+ }
+ frame=requestAnimationFrame(loop)
+}
+$('end').onclick=()=>{stop();advance(last)}
+$('launch').onchange=()=>pick(+$('launch').value)
+$('prev').onclick=()=>pick(selected-1)
+$('next').onclick=()=>pick(selected+1)
+$('birth').onclick=()=>pick(selected)
+$('time').min=all[0].step
+$('time').oninput=()=>{stop();advance(+$('time').value)}
+$('follow').onchange=()=>advance(tick)
+$('view').onchange=$('axis').onchange=draw
+let drag
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+function orbit(dx,dy){yaw-=dx;pitch=Math.max(-π/2,Math.min(π/2,pitch+dy));draw()}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ orbit((e.clientX-drag[0])/120,(e.clientY-drag[1])/120);drag=[e.clientX,e.clientY]
+}
+canvas.onlostpointercapture=()=>{drag=null}
+canvas.onkeydown=e=>{
+ const move={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key]
+ if(move){e.preventDefault();orbit(move[0]*.08,move[1]*.08)}
+}
+$('reset').onclick=()=>{yaw=π/4;pitch=.53;draw()}
+window.addEventListener('resize',draw)
+select(25);$('reset').onclick()
+</script></body></html>

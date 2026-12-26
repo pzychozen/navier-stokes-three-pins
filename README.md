@@ -39,6 +39,14 @@ The outer tip measures the approaching shear. The inner clock uses an estimated 
 
 The [effort limit](ThreePins/ClockEffort.lean) also applies to adaptive schedules. If the target is a fixed distance away and the squared layer scale times the total quadratic effort tends to zero, the fraction of the periodic peak remaining at arrival tends to zero. This result limits what the probe can observe.
 
+## Follow the emitted seeds
+
+[All launches](analysis/seeds.md) · [Torus simulation](examples/torus.html) · [Spin and sampling](analysis/torus_spin.md) · [Velocity errors](analysis/torus_spin.csv)
+
+Seed 24 has 825 emission ticks and 1,227 individual launches. A single rigid frame cannot capture both members of a simultaneous pair at the tested tolerance. Two independently steered frames tracked all 7,026 births across 13 preparations under ideal advance sensing. The [SeedWorld replay](examples/seeds.html) shows the straight rays. The separate torus experiment adds return paths through the six triangular gaps.
+
+On a known three-dimensional Navier–Stokes flow, the fastest spin at a fixed cadence repeatedly sampled one bearing. Increasing the sampling rate with the spin improved reconstruction on the outer half of the torus. These observations do not settle the full-volume regularity question.
+
 ## Paper I · The result in one equation
 
 [Read the local derivation online](paper/paper.md)
@@ -60,9 +68,11 @@ For a forward displacement the signed step is $h$. For the opposite displacement
 
 **Scope.** The theorem recovers a local derivative in a limit. At fixed nonzero radii even perfect data can conceal opposite stretching signs. The result is kinematic and applies to smooth incompressible Navier-Stokes flows at a given time. This project makes no claim to settle [global existence or breakdown](https://www.claymath.org/library/monographs/MPPc.pdf#page=64) or to reproduce [OpenAI's forced-flow construction](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
 
-## Explore the six offline experiments
+## Explore the eight offline experiments
 
-Download the [repository ZIP](https://github.com/pzychozen/navier-stokes-three-pins/archive/refs/heads/main.zip), extract it and open the HTML files in a browser. Keep the adjacent JavaScript files in place. All six work offline. The Tri-Octagon application is linked above and is optional.
+Download the [repository ZIP](https://github.com/pzychozen/navier-stokes-three-pins/archive/refs/heads/main.zip), extract it and open the HTML files in a browser. Keep the adjacent JavaScript files in place. All eight work offline. The Tri-Octagon application is linked above and is optional.
+
+Open **[Seed circulation](examples/torus.html)**. Choose a preparation from 24 through 36, set the first and last emission IDs, then enter a count or choose **Use all**. For a single pair set the range to 26–27 in preparation 24. Switch **Gate rule** to **Contact · 047** and try **15°** to see the queues build. The lower sampling dial compares two ways to read an exact velocity field. **[Every seed starts at the center](examples/seeds.html)** shows the original external launches and recorded Z vectors.
 
 In **[Two clocks](examples/clock.html)** choose case 485 with the distractor. Compare Outer history and Guard at the decision. Case 367 shows what falls between samples. **[Continuous tilt](examples/tilt.html)** lets you explore the rocking law and the effect of changing the layer thickness.
 
@@ -110,8 +120,10 @@ In **[Three-pin sampling](examples/index.html)** try these checks.
 | [ClockBudget](ThreePins/ClockBudget.lean) | Speed limits, Gaussian deadlines and late decisions |
 | [PeriodicCap](ThreePins/PeriodicCap.lean) | Fourier series convergence and the critical speed scale for peak retention |
 | [ClockEffort](ThreePins/ClockEffort.lean) | Travel cost, reserve cost and periodic peak loss under insufficient effort |
+| [SeedLane](ThreePins/SeedLane.lean) | Center launches, drag, latitude bounds and simultaneous interception limit |
+| [TorusSpin](ThreePins/TorusSpin.lean) | Angular sampling aliases, bearing count and a conditional surface convergence limit |
 
-**[345 Lean theorems in 29 modules](PROOFS.md)**. The three papers reached 235 statements. The tilt study adds 52 and the speed study adds 58. Identification of the periodic heat-kernel representations and the spherical coverage bound remain written derivations. Each index entry links to the exact hypotheses. The audit checks the index against the sources. Regenerate it with `python verify.py --write-index` when you edit the proofs.
+**[371 Lean theorems in 31 modules](PROOFS.md)**. The three papers reached 235 statements. The tilt study adds 52, speed adds 58, seed flights add 20 and torus sampling adds six. Identification of the periodic heat-kernel representations and the spherical coverage bound remain written derivations. Each index entry links to the exact hypotheses. The audit checks the index against the sources. Regenerate it with `python verify.py --write-index` when you edit the proofs.
 
 **What remains open?** The radial results start from reduced equations. The full reduction from the PDE, parts of the whole-space integral arguments and the conversion from smoothness to the scan's Taylor bounds remain written proofs. Neither the manuscripts nor Lean establish a uniform bound for general three-dimensional evolution. The numerical experiments supply additional checks.
 
@@ -124,6 +136,8 @@ node examples/spin-test.mjs
 node examples/sweep-test.mjs
 node examples/tilt-test.mjs
 node examples/clock-test.mjs
+node examples/seeds-test.mjs
+node examples/torus-test.mjs
 ```
 
 The Lean audit accepts the standard principles propext, Classical.choice and Quot.sound. The numerical suite checks 1,200 gradient cases, six polynomial steps and 99 radius ratios.
@@ -140,6 +154,8 @@ python analysis/history.py
 python analysis/sweep.py
 python analysis/tilt.py
 python analysis/clock.py
+python analysis/seeds.py
+python analysis/torus_spin.py
 python analysis/water_scan.py
 python simulation/test_vortices.py
 python simulation/twins.py --workers 2

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · TriOcta flow lab</title>
+<link rel="stylesheet" href="torus.css">
+</head>
+<body>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
+<ellipse cx="20" cy="20" rx="18" ry="8"/><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
+<b>TriOcta <em>Flow Lab</em></b></div><nav><a class="here" href="torus.html">Torus</a><a href="seeds.html">SeedWorld</a><a href="clock.html">Clocks</a></nav>
+<span class="mono renderer" id="engine">Local replay</span></header>
+<main>
+<div class="heading"><div><h1>Seed circulation</h1><p>Follow individual launches out through the six gaps and back to the center.</p></div>
+<button id="download">↓ &nbsp;Export snapshot</button></div>
+<div class="layout">
+<section class="stage">
+<div class="space" id="space">
+<canvas id="wire" aria-hidden="true"></canvas><canvas id="glow" aria-label="Moving seeds on the torus. Drag or use the arrow keys to orbit. Scroll to zoom." tabindex="0"></canvas>
+<div class="sceneTop"><div><div class="caps" id="label">Seed 24</div><div id="pathInfo" class="mono"></div></div>
+<div class="cluster" aria-label="Camera"><button id="orbit" aria-pressed="true">Orbit</button><button id="top">Top</button><button id="side">Side</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></div></div>
+<div id="notice" role="status" hidden></div>
+<div class="legend"><span class="a">● &nbsp;A <b id="na"></b></span><span class="b">● &nbsp;B <b id="nb"></b></span><span class="c">● &nbsp;C <b id="nc"></b></span><span id="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom</span></div>
+</div>
+<div class="stats">
+<div><small>Launched</small><strong id="born">0</strong></div>
+<div><small>In flight</small><strong id="flying">0</strong></div>
+<div><small>Center leg</small><strong id="central">0</strong></div>
+<div><small>Queued</small><strong id="waiting">0</strong></div>
+<div><small>Transits</small><strong id="laps">0</strong></div></div>
+<div class="player"><button id="play" class="primary">Pause</button><button id="back" title="Go to the first birth" aria-label="Return to start">|◀</button>
+<input id="time" aria-label="Route time" type="range" min="0" max="80" step=".001">
+<output id="stamp" class="mono">0.00</output>
+<select aria-label="Playback speed" id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="20">20×</option><option value="100">100×</option></select></div>
+<div class="under"><label><input type="checkbox" id="shell" checked> Shells</label><label><input type="checkbox" id="grid" checked> Torus</label><label><input type="checkbox" id="tails" checked> Trails</label><label><input type="checkbox" id="rotate"> Auto orbit</label><span class="mono" id="readout"></span></div>
+</section>
+<aside>
+<div class="panelhead"><h2>Launch settings</h2><button id="defaults">Reset</button></div>
+<div class="block">
+<div class="pair"><label>Preparation<select id="seed"></select></label><label>Seed count<input id="count" type="number" min="0" value="360" step="1"></label></div>
+<div class="pair"><label>First ID<input type="number" id="lo" min="1" value="1" step="1"></label><label>Last ID<input id="hi" type="number" min="1" value="1227" step="1"></label></div>
+<div class="inline"><span id="availability" class="mono"></span><button id="all">Use all</button></div>
+<label>Gap selection<select id="mode"><option value="channel">Channel + launch direction</option><option value="combined">Combined Z</option><option value="chiral">Chiral Z</option><option value="macro">Macro Z</option></select></label>
+<label>Birth timing<select id="cadence"><option value=".055">Compressed · 0.055 ticks</option><option value=".25">Spaced · 0.25 ticks</option><option value="0">Simultaneous burst</option><option value="native">Recorded tick differences</option></select></label>
+</div>
+<div class="block">
+<h2>Spin &amp; return</h2>
+<label class="slider">Winding per flight <output id="angle"></output><input aria-label="Winding per flight" type="range" min="-9" max="9" step="1" id="step" value="2"></label>
+<label class="slider">Flight duration <output id="duration"></output><input aria-label="Flight duration" type="range" min="1" max="48" step="1" id="flight" value="12"></label>
+<div class="pair"><label>Transits per seed<input type="number" min="0" max="1000" id="cycles" value="0" step="1"></label><label>Gate rule<select id="gated"><option value="0">Always open</option><option value="1">Contact · 047</option></select></label></div>
+<p id="tip">Zero transits means repeat continuously.</p>
+<div id="gateTools" hidden><div class="pair"><label>Ticks per turn<input id="period" type="number" min="1" max="720" value="12" step="1"></label><label>Phase offset (°)<input type="number" id="offset" value="0" min="0" max="359" step="1"></label></div>
+<div class="inline"><span id="gateStats" class="mono"></span><button id="alias">Try 15°</button></div></div>
+</div>
+</aside>
+</div>
+<section class="scan">
+<div><div class="caps">Surface experiment &nbsp; / &nbsp; 8 turns</div><h2>Does faster spin help?</h2>
+<p>Move the sensor faster in a separate, exact Navier–Stokes flow. Each dot marks a bearing the sensor sampled. The score compares recovered velocity with the original field on the outer half of the torus.</p>
+<div class="speedrow"><label for="sweep">Spin rate</label><output id="omega"></output></div>
+<input type="range" min="0" max="8" value="8" step="1" id="sweep">
+</div>
+<div class="metric"><div><h3>256 intervals per time unit</h3><strong id="fixedErr"></strong><small id="fixedCount"></small></div><canvas id="fixedWheel" width="220" height="220" aria-label="Distinct bearings at fixed cadence"></canvas></div>
+<div class="metric"><div><h3>32 intervals per turn</h3><strong id="fastErr"></strong><small id="fastCount"></small></div><canvas id="fastWheel" width="220" height="220" aria-label="Distinct bearings at matched cadence"></canvas></div>
+</section>
+<details><summary>What is measured, and what did we add?</summary>
+<div class="notes">
+<div><h3>Recorded births</h3><p>Each ID is one channel launch. By default we distribute the count across the inclusive ID range. Preparation 24 comes from the saved Lab trace. We reran the same settings for 25–36. Preparations 34 and 35 are silent. The original <a href="seeds.html">SeedWorld rays</a> go straight out and slow down.</p></div>
+<div><h3>Proposed return</h3><p>The chosen gap connects the center to the Research 047 torus. Each transit changes ends. Seeds revisit the center before leaving through the gap they reached. A complete transit counts once even if it contains extra turns. Contact mode waits for the departure side. Z directions below the 047 thresholds are omitted and counted. Color follows the original channel.</p></div>
+<div><h3>Observer speed</h3><p>Winding changes the route in thirds of a turn. Flight duration sets the time, and playback changes only the display. The first and last 10% of a flight cross radial bridges. The intervening 80% winds on the torus. We prescribe this path. Its motion alone cannot certify a Navier–Stokes solution.</p></div>
+</div></details>
+</main>
+<script src="seed-data.js"></script><script src="seed-more.js"></script><script src="torus-shell.js"></script><script src="torus-model.js"></script>
+<script src="torus-scan.js"></script><script src="torus-view.js"></script><script src="torus.js"></script>
+</body></html>
