@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return reports · TriOcta Flow Lab</title>
+<link rel="stylesheet" href="torus.css">
+<style>
+header,main{max-width:1280px}
+.heading{align-items:flex-start}
+.controls,.boards,.row{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.controls{margin:16px 0;padding:16px}
+.controls label{flex:1;min-width:128px}
+.controls select,.controls input{display:block;width:100%;margin-top:6px}
+.row{justify-content:space-between}
+.boards{align-items:stretch}
+.boards section{flex:1;min-width:min(100%,360px);padding:16px}
+canvas{position:static;display:block;height:auto;cursor:auto;touch-action:auto}
+strong{font-size:20px;color:var(--gold)}
+#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#actions div{border-top:1px solid var(--line);padding-top:10px}
+#actions output{display:block;font-size:18px;color:var(--mint)}
+footer,#actions{margin:18px 0}
+small{color:var(--mut)}
+#orig{color:var(--gold)}
+@media(max-width:650px){header{height:auto;flex-wrap:wrap;gap:8px;padding-top:12px}nav a{padding:8px 0}.controls label{min-width:114px}.controls{padding:10px}.row{gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>TriOcta <em>Flow Lab</em></b></div>
+<nav><a href="torus.html">Torus</a><a href="seeds.html">SeedWorld</a><a class="here" href="return-scan.html">Returns</a></nav></header>
+<main>
+<div class="heading"><div><h1>Where should the seed go next?</h1>
+<p>Unroll the torus and compare two routes with the same 8 turns. Each report tells the clock which measurements made it home.</p></div></div>
+<section class="controls">
+<label>Seed 24 · launch ID<input type="number" id="birth" min="1" max="1227" value="26"></label>
+<label>Fault type<select id="law"><option value="shift">Shifts each trip</option><option value="repeat">Stays in place</option></select></label>
+<label>Lost per trip<select id="lost"><option>6</option><option>3</option><option>0</option></select></label>
+<label>First loss · index <output id="startValue"></output><input type="range" id="start" min="0" max="7" value="5"></label>
+<label>Trips returned <output id="tripValue"></output><input type="range" id="trips" min="1" max="4" value="3"></label>
+</section>
+<div class="row"><span class="mono" id="orig"></span><span class="mono" id="summary"></span></div>
+<div id="actions"></div>
+<div class="boards">
+<section><div class="row"><h2>Returned reports</h2><strong id="adaptiveScore"></strong></div>
+<canvas width="960" height="490" id="adaptiveMap" aria-label="Adaptive routes and distance to a reading"></canvas>
+<p id="adaptiveLabel"></p></section>
+<section><div class="row"><h2>Best fixed plan</h2><strong id="fixedScore"></strong></div>
+<canvas width="960" height="490" id="fixedMap" aria-label="Fixed routes and distance to a reading"></canvas>
+<p id="fixedLabel"></p></section>
+</div>
+<footer>
+<p><em>Filled dots</em> reached home. Crosses were lost. Amber areas are farthest from any reading. The score is the area-weighted RMS distance in model units, lower is better. The top edge is the upper crown. Left and right wrap around.</p>
+<br>
+<p>Try returning just one trip and changing the first loss from 5 to 4. Only earlier reports can change the next instruction. For the shifting illustration the other losses start at 5, 5 and 3. The <a href="../analysis/return_scan.md">full study</a> enumerates all 4,096 patterns. This view scores geometry, independently of fluid measurements.</p>
+</footer>
+</main>
+<script src="seed-data.js"></script>
+<script src="torus-model.js"></script>
+<script src="return-scan-data.js"></script>
+<script src="return-scan.js"></script>
+</body></html>

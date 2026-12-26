@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two tilting clocks · TriOcta Flow Lab</title>
+<link rel="stylesheet" href="torus.css">
+<style>
+header,main{max-width:1280px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panelhead{gap:8px;flex-wrap:wrap}
+.space{height:clamp(330px,50vw,433px)}
+.legend{flex-wrap:wrap;gap:12px}
+.pad{padding:15px 18px}
+.pad p{font-size:13px;padding-top:8px}
+select{max-width:100%}
+.rack{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.rack label{display:flex;align-items:center;gap:8px}
+.rack .cluster{margin-left:auto}
+#map{display:block;position:static;height:auto;aspect-ratio:2;border-radius:6px;cursor:crosshair;touch-action:pan-y}
+#bar{width:72px;height:6px;border-radius:4px;background:linear-gradient(90deg,#091320,#22c5c7,#ffbb6b,#e43b6b)}
+.scale{display:flex;justify-content:space-between;gap:2px;margin-top:7px;font-size:11px;color:var(--mut)}
+.flex{display:flex;align-items:center;gap:5px}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stats div{padding-left:9%}
+.stats strong{font-size:20px}
+#reading{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;line-height:1.6;font-size:13px;color:var(--ink)}
+footer{font-size:13px;color:var(--mut);padding:18px 0}
+@media(max-width:880px){.panels{grid-template-columns:1fr}.rack .cluster{margin:0}.rack{gap:8px}.space{height:355px}}
+@media(max-width:540px){.stats strong{font-size:16px}.pad{padding:12px}.scale{font-size:10px}.rack label{font-size:13px;gap:4px}select{font-size:12px;padding:6px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>TriOcta <em>Flow Lab</em></b></div><nav><a href="torus.html">Torus</a><a href="tilt.html">Tilt</a><a class="here" href="dual-sweep.html">Two clocks</a></nav></header>
+<main>
+<div class="heading"><div><h1>Can the second clock reach the poles?</h1>
+<p>Watch the two frames shrink past the same sphere. Switch between parallel and crossed axes to see which directions stay out of reach.</p></div></div>
+<div class="rack">
+<label>Passes × turns × readings <select id="run" aria-label="Scan schedule">
+<option>2 × 3 × 6</option><option>6 × 6 × 12</option><option selected>10 × 12 × 24</option>
+<option>22 × 24 × 48</option><option>46 × 48 × 96</option>
+<option>2 × 48 × 96 · Long scan</option><option>46 × 48 × 1 · Aliased</option>
+</select></label>
+<div class="cluster" aria-label="Frame registration"><button id="align" aria-pressed="false">Parallel axes</button><button id="cross" aria-pressed="true">Crossed axes</button></div>
+</div>
+<div class="panels">
+<section>
+<div class="panelhead"><h2>Moving frames</h2><button id="rot">Reset view</button></div>
+<div class="space">
+<canvas id="globe" tabindex="0" aria-label="Rotating clock frames. Drag or use arrow keys to change the view."></canvas>
+<div class="sceneTop"><span class="mono" id="pass"></span></div>
+<div class="legend"><span class="a">● Outer</span><span class="b">● Inner</span><span>○ Sphere</span><span class="c">◆ Target</span></div>
+</div>
+<div class="player"><button id="play" class="primary">Pause</button><input id="time" aria-label="Fraction of sweep" type="range" min="0" max="1" step="any"><output id="pct"></output></div>
+<div class="under"><button id="early">Inner crossing · 25%</button><button id="late">Outer crossing · 75%</button><span>Drag to orbit</span></div>
+</section>
+<section>
+<div class="panelhead"><h2>Distance to nearest measurement</h2><span class="mono">Full scan</span></div>
+<div class="pad">
+<canvas id="map" width="420" height="210" tabindex="0" aria-label="Full scan gap map. Select a direction or use arrow keys to inspect its nearest tip."></canvas>
+<div class="scale"><span>−180°</span><span class="flex">0° gap <i id="bar"></i> 30°+</span><span>180°</span></div>
+<div id="reading" class="mono" aria-live="polite"></div>
+<p>Select a point to locate it on the sphere. North is at the top. The map combines the inner and outer passes centered on the two radius crossings.</p>
+</div>
+<div class="stats">
+<div><small>Max test gap</small><strong id="gap"></strong></div>
+<div><small>ABC error</small><strong id="error"></strong></div>
+<div><small>Tips read</small><strong id="tips"></strong></div>
+</div>
+<div class="pad"><b id="bound" class="a"></b><p>Test gap uses 2,048 directions plus the six poles. The velocity error compares the positive-helicity ABC readings with the midpoint flow on the target sphere.</p></div>
+</section>
+</div>
+<footer>One reading interval per turn can hide most of the movement. The animation slows each spin for viewing. Angular coverage alone cannot bound velocity gradients. &nbsp; <a href="../analysis/dual_sweep.md">Equations and limits ↗</a></footer>
+</main>
+<script src="dual-sweep.js"></script>
+</body></html>

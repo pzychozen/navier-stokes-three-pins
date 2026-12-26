@@ -1,4 +1,4 @@
-# Lean proof index · 371 theorems in 31 modules
+# Lean proof index · 387 theorems in 33 modules
 
 Each link opens the declaration with its assumptions. [Verification](verify.py) builds the project and checks each declaration for dependencies outside `propext`, `Classical.choice` and `Quot.sound`. See [scope and remaining steps](README.md#verification).
 
@@ -29,6 +29,10 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 ## [ClockEffort](ThreePins/ClockEffort.lean) · 9
 
 [`prefix_cost`](ThreePins/ClockEffort.lean#L36) · [`weighted_cauchy`](ThreePins/ClockEffort.lean#L42) · [`arrival_floor`](ThreePins/ClockEffort.lean#L51) · [`cap_floor`](ThreePins/ClockEffort.lean#L60) · [`capped_effort`](ThreePins/ClockEffort.lean#L68) · [`reserve_cost`](ThreePins/ClockEffort.lean#L79) · [`capped_with_reserve`](ThreePins/ClockEffort.lean#L94) · [`subcritical_effort`](ThreePins/ClockEffort.lean#L108) · [`periodic_schedule`](ThreePins/ClockEffort.lean#L125)
+
+## [DualSurvey](ThreePins/DualSurvey.lean) · 5
+
+[`choose_frame`](ThreePins/DualSurvey.lean#L16) · [`attainable`](ThreePins/DualSurvey.lean#L22) · [`angular_enclosure`](ThreePins/DualSurvey.lean#L36) · [`invisible_coefficients`](ThreePins/DualSurvey.lean#L52) · [`adaptive_transcript`](ThreePins/DualSurvey.lean#L62)
 
 ## [Gradient](ThreePins/Gradient.lean) · 6
 
@@ -65,6 +69,10 @@ Each link opens the declaration with its assumptions. [Verification](verify.py) 
 ## [Return](ThreePins/Return.lean) · 7
 
 [`advect_radius`](ThreePins/Return.lean#L23) · [`transport_top`](ThreePins/Return.lean#L28) · [`swirl_top`](ThreePins/Return.lean#L32) · [`radial_identity`](ThreePins/Return.lean#L36) · [`boundary_derivative`](ThreePins/Return.lean#L48) · [`flat_from_limits`](ThreePins/Return.lean#L63) · [`obstruction`](ThreePins/Return.lean#L92)
+
+## [ReturnSurvey](ThreePins/ReturnSurvey.lean) · 11
+
+[`retrace`](ThreePins/ReturnSurvey.lean#L9) · [`reverse_phase`](ThreePins/ReturnSurvey.lean#L11) · [`reversed_height`](ThreePins/ReturnSurvey.lean#L13) · [`reversed_radius`](ThreePins/ReturnSurvey.lean#L17) · [`coverage`](ThreePins/ReturnSurvey.lean#L21) · [`feedback_bound`](ThreePins/ReturnSurvey.lean#L29) · [`strict_feedback`](ThreePins/ReturnSurvey.lean#L36) · [`displaced_alias`](ThreePins/ReturnSurvey.lean#L47) · [`combined_alias`](ThreePins/ReturnSurvey.lean#L52) · [`timing_menu`](ThreePins/ReturnSurvey.lean#L57) · [`extra_fifth`](ThreePins/ReturnSurvey.lean#L59)
 
 ## [ScaleClock](ThreePins/ScaleClock.lean) · 13
 

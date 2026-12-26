@@ -29,3 +29,5 @@ import ThreePins.PeriodicCap
 import ThreePins.ClockEffort
 import ThreePins.SeedLane
 import ThreePins.TorusSpin
+import ThreePins.DualSurvey
+import ThreePins.ReturnSurvey

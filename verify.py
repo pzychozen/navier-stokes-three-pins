@@ -70,7 +70,8 @@ def main():
                 "ThreePins.SeedLane.for_every_phase", "ThreePins.SeedLane.missed_C",
                 "ThreePins.SeedLane.radius_at_step", "ThreePins.SeedLane.impossible_pair",
                 "ThreePins.TorusSpin.alias_turns", "ThreePins.TorusSpin.distinct_bearings",
-                "ThreePins.TorusSpin.joint_limit"}
+                "ThreePins.TorusSpin.joint_limit", "ThreePins.DualSurvey.invisible_coefficients",
+                "ThreePins.DualSurvey.angular_enclosure", "ThreePins.ReturnSurvey.feedback_bound"}
     if not required.issubset(names) or len(set(names)) != len(names):
         raise SystemExit("Missing principal theorem or duplicate entries")
     with tempfile.TemporaryDirectory() as folder:
