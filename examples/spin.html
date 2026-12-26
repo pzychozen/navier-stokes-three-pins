@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three pins · Spin &amp; return</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ed;color:#132d39;font:16px/1.48 system-ui,sans-serif;--ink:#102e3a;--a:#08796d;--r:#ae462d}
+main{max-width:1180px;margin:auto;padding:28px}
+header,.row,nav,label,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #aab7b9;padding-bottom:15px}
+header b,small,.tag{font:700 12px/1.4 system-ui;letter-spacing:1.5px;text-transform:uppercase}
+.tag{color:var(--a)}a{color:var(--a);font-size:14px}
+h1{font:normal clamp(34px,4.6vw,56px)/1.05 Georgia,serif;letter-spacing:-1.3px;margin:27px 0 10px}
+p{margin:7px 0 18px;color:#425d64}
+h2{font:normal 25px/1.1 Georgia,serif;margin:7px 0 15px}
+section{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:16px;margin-top:16px}
+article{background:#fff;padding:22px;border:1px solid #cdd8d7;border-radius:8px;min-width:0}
+button{font:500 14px system-ui,sans-serif;background:#fff;color:inherit;border:1px solid #aac0bd;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--a)}
+.switch{display:inline-flex;gap:0;overflow:hidden;border-radius:6px;border:1px solid #92b7b2}
+.switch button{border:0;border-radius:0;padding:9px 15px}
+.switch button[aria-pressed=true],#play{color:white;background:var(--a)}
+.switch button:focus-visible{outline:2px solid #ec902e;outline-offset:-3px}
+.dark{color:#e8f5f3;background:var(--ink);border-color:var(--ink);display:flex;flex-direction:column}
+.dark .tag{color:#82e0ce}.dark button{color:#cde9ed;background:transparent;font-size:13px;padding:6px 10px}
+.dark button[aria-pressed=true]{color:var(--ink);background:#dcf1ed}
+.dark p{color:#bed4d8;font-size:14px;margin-bottom:2px;min-height:3em}
+canvas{display:block;width:100%;aspect-ratio:600/380;margin:auto}
+.key{justify-content:start;font-size:13px;border-top:1px solid #32535d;padding-top:11px;gap:14px}
+.key span::before{content:"";display:inline-block;width:14px;vertical-align:middle;margin-right:6px;border-top:3px solid currentColor}
+.key span:first-child{color:#70e9cf}.key span:nth-child(2){color:#ffb897}.key span:last-child{color:#f9e3a8}
+label{margin-top:13px;font-size:15px;gap:4px}
+input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--a);cursor:pointer}
+output,.mono{font:15px Consolas,monospace;color:var(--a)}
+#play{min-width:86px;border-color:var(--a)}
+#note{background:#e5f4ef;color:#17554d;font-size:14px;padding:12px 14px;margin-top:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dce6e4;margin-top:17px;padding-top:13px;gap:11px}
+.stats span{font:13px system-ui;color:#425d64}.stats b{display:block;font:26px/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.lower{grid-template-columns:1fr 1fr}
+.eq{font:20px/1.65 Georgia,serif;margin:10px 0 12px;color:var(--a);overflow-wrap:anywhere}
+sub,sup{line-height:0}.lower p{font-size:15px;margin-bottom:5px}
+svg{display:block;width:100%;margin:8px 0 0}
+footer{padding:18px 0;color:#456066;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:860px){section,.lower{grid-template-columns:1fr}main{padding:16px}article{padding:15px}.row,header{gap:7px}.dark .tag{font-size:11px}.dark .switch button{padding:6px 8px}.key{font-size:12px}.eq{font-size:18px}.switch button{padding:8px 11px}h1{margin-top:19px}}
+@media(max-width:440px){.dark{padding:13px}canvas{width:calc(100% + 24px);margin:4px -12px}.key{gap:9px}.key span::before{width:9px;margin-right:4px}}
+</style>
+<main>
+<header><b>Tri-Octagon / Fluid mechanics</b><nav><a href="twins.html">Matched vortices</a><a href="index.html">Three-pin sampling</a><a href="https://github.com/pzychozen/navier-stokes-three-pins">Repository ↗</a></nav></header>
+<h1>Where does the spin go?</h1>
+<p>Follow a shrinking ring, then give the fluid a way back. Reverse the rotation to see which measurements keep their sign.</p>
+<div class="row">
+<div class="switch" role="group" aria-label="Flow model"><button id="core" aria-pressed="true">Affine core</button><button id="return" aria-pressed="false">Return flow</button></div>
+<button id="reset">Reset</button></div>
+<section>
+<article class="dark">
+<div class="row"><span class="tag" id="method">Exact trajectories</span><div class="switch" role="group" aria-label="Projection"><button id="orbit" aria-pressed="true">Orbit</button><button id="section" aria-pressed="false">Section</button></div></div>
+<canvas width="1200" height="760" id="flow" role="img" aria-label="Flow around the vertical axis"></canvas>
+<div class="row key"><span>Above z = 0</span><span>Below z = 0</span><span id="legend">Three pins</span></div>
+<p id="caption"></p>
+</article>
+<article>
+<div class="row"><span class="tag" id="tag">Time evolution</span><button id="play">▶ Play</button></div>
+<label for="time"><span id="clock">Time t</span><output id="tv"></output></label>
+<input id="time" type="range" min="0" max="880" value="790" step="1">
+<label for="spin"><span id="sp">Initial spin Ω₀</span><output id="sv"></output></label>
+<input id="spin" type="range" min="-25" max="25" value="15">
+<div id="affine">
+<label for="height">Starting height ±z₀ <output id="hv"></output></label>
+<input id="height" type="range" min="6" max="18" value="16">
+</div>
+<div id="local" hidden>
+<label for="length">Envelope scale L <output id="lv"></output></label>
+<input id="length" type="range" min="70" max="125" value="100">
+<label for="probe">Probe radius b / L <output id="pv"></output></label>
+<input id="probe" type="range" min="0" max="220" value="100">
+</div>
+<div id="stats" class="stats"></div>
+<div id="note"></div>
+</article>
+</section>
+<section class="lower">
+<article><div class="tag" id="graphTag"></div><h2 id="graphTitle"></h2><svg id="graph" viewBox="0 0 440 154" role="img"></svg><p id="graphNote"></p></article>
+<article>
+<div id="coreText">
+<div class="tag">Compression &amp; rotation</div><h2>One quarter the area, four times the spin</h2>
+<div class="eq">u<sub>r</sub> = −ar &nbsp; · &nbsp; u<sub>θ</sub> = Ωr &nbsp; · &nbsp; u<sub>z</sub> = 2az<br>a = 1 / [2(1 − t)] &nbsp; · &nbsp; Ω = Ω₀ / (1 − t)</div>
+<p>Each ring starts at unit radius. Its radius becomes √(1 − t) and its height above or below the middle plane increases by a factor 1 / (1 − t). The product ΩR² stays fixed. Try t = 0.75.</p>
+<p>Rotation reverses when Ω₀ changes sign. Compression stays the same. The example solves the unforced equations with a quadratic pressure for 0 ≤ t &lt; 1. Playback stops at 0.88.</p>
+</div>
+<div id="localText" hidden>
+<div class="tag">Gaussian envelope</div><h2>Holding the swirl steady takes work</h2>
+<div class="eq">E = exp[−(r² + z²) / L²]<br>ψ = r²zE &nbsp; · &nbsp; u<sub>θ</sub> = ΩrE</div>
+<p>With a = 1 the streamfunction gives u<sub>r</sub> = −(∂ψ/∂z)/r and u<sub>z</sub> = (∂ψ/∂r)/r. At r = L and z = L/√2 both vanish. The swirl still feels viscosity.</p>
+<p>For ν = 0.05 the required azimuthal acceleration at that ring is 4νΩ exp(−3/2) / L = <strong id="force"></strong>. A single-valued pressure cannot supply a nonzero force all the way around a circle.</p>
+</div>
+</article>
+</section>
+<footer>Dimensionless analytic examples. The three pin directions are separated by 120°. They mark positions in the flow and exert no force.</footer>
+</main>
+<script src="spin.js"></script>
+<script>
+const $=id=>document.getElementById(id),n=id=>+$(id).value,set=(id,text)=>$(id).textContent=text
+const color=['#70e9cf','#ffb897','#f9e3a8'],ctx=$('flow').getContext('2d'),tau=2*Math.PI
+const fixed=(v,d=3)=>Math.abs(v)<.5*10**(-d)?(0).toFixed(d):v.toFixed(d).replace('-','−')
+const contours=[.1,.28,.51,.77,.94].map(f=>Flow.contour(f))
+let local=false,section=false,playing=false,request,last,elapsed,cacheSpin,paths
+function graph(limit,xmax,x,func,stroke,xlabels){
+ const X=v=>42+372*v/xmax,Y=v=>122-106*v/limit
+ const text=(p,q,s,align='middle')=>'<text x="'+p+'" y="'+q+'" font-size="13" text-anchor="'+align+'" fill="#425d64">'+s+'</text>'
+ let g=''
+ for(let j=0;j<=2;j++){
+   let y=Y(j*limit/2)
+   g+='<path d="M42 '+y+'H414" stroke="#d2dedc"/>'+text(35,y+4,fixed(j*limit/2,1),'end')
+ }
+ for(let z of xlabels)g+=text(X(z),144,z)
+ const pts=Array.from({length:161},(_,i)=>X(i*xmax/160)+' '+Y(func(i*xmax/160))).join(' L')
+ g+='<path d="M42 122 L'+pts+' L414 122 Z" fill="'+stroke+'" opacity=".09"/><path d="M'+pts+'" fill="none" stroke="'+stroke+'" stroke-width="2.3"/>'
+ g+='<path d="M'+X(x)+' 12V122" stroke="#9a4829" stroke-dasharray="4 4"/><circle cx="'+X(x)+'" cy="'+Y(func(x))+'" r="5" fill="#ae462d" stroke="white" stroke-width="2"/>'
+ $('graph').innerHTML=g
+ $('graph').setAttribute('aria-label',$('graphTitle').textContent)
+}
+function displayStats(list){
+ $('stats').innerHTML=list.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+}
+
+function draw(t,w,h,L,b){
+ const C=ctx,core=Flow.core(local?0:t,w)
+ const scale=local?72/Math.sqrt(L):Math.min(204,154/(h*core.height+.3*core.radius))
+ C.setTransform(2,0,0,2,600,380); C.clearRect(-300,-190,600,380)
+ function line(pts,col,alpha=.5,width=1,dash=[]){
+   C.beginPath();C.globalAlpha=alpha;C.lineWidth=width;C.setLineDash(dash);C.strokeStyle=col
+   for(const [x,y] of pts)C.lineTo(x,y)
+   C.stroke();C.setLineDash([]);C.globalAlpha=1
+ }
+ function dot([x,y],c,r=3){
+   C.fillStyle=c; C.beginPath();C.arc(x,y,r,0,tau);C.fill()
+ }
+ function label(x,y,value,c='#aac8cd',align='center'){
+   C.font='15px system-ui';C.textAlign=align;C.fillStyle=c;C.fillText(value,x,y)
+ }
+ const proj=([r,phi,z])=>section?[scale*r,-scale*z]:
+   [r*scale*Math.cos(phi),scale*(-.954*z-.3*r*Math.sin(phi))]
+ function ring(r,z,c,a=.3,dotted=false){
+   const ps=section?[[r,0,z],[-r,0,z]]:Array.from({length:91},(_,i)=>[r,i*tau/90,z])
+   line(ps.map(proj),c,a,1.2,dotted?[4,5]:[])
+ }
+ function arrow([x,y],[X,Y],c){
+   C.save(); C.translate(x,y);C.rotate(Math.atan2(Y-y,X-x))
+   C.fillStyle=c;C.beginPath();C.moveTo(6,0);C.lineTo(-4,-3.4);C.lineTo(-4,3.4);C.closePath();C.fill();C.restore()
+ }
+ C.save();C.beginPath();C.rect(-300,-183,600,366);C.clip()
+ const glow=C.createRadialGradient(0,0,0,0,0,222)
+ glow.addColorStop(0,'#20505a');glow.addColorStop(1,'#102e3a')
+ C.fillStyle=glow;C.fillRect(-300,-190,600,380)
+ for(const k of [.25,.5,.75,1,1.25,1.5,1.75,2])ring(k,0,'#99d2d3',k%1?.1:.3)
+ line([[0,-164],[0,164]],'#99d2d3',.65,1,[4,4])
+ line([[-276,0],[276,0]],'#99d2d3',.25)
+ if(local){
+   // The cached path uses length units L. Its angle and time are unchanged.
+   if(cacheSpin!==w){
+     cacheSpin=w
+     paths=[.31,.54,.73].map(r=>Flow.orbit([r,0,.58],1,1,w,.02,2400))
+   }
+   const step=Math.round(t/.02)
+   for(const s of [1,-1]){
+     const col=color[s>0?0:1]
+     if(section){
+       for(const m of [1,-1])for(const path of contours){
+         const pts=path.map(([r,,z])=>proj([m*r*L,0,s*z*L]))
+         line(pts,col,.65,1.4)
+         for(const i of [0,96]) arrow(pts[i],pts[i+2],col)
+       }
+     }else{
+       for(const m of [0,1,2,3,4,5]){
+         const phase=tau*m/6
+         for(const k of [1,3]){
+           line(contours[k].map(([r,,z])=>proj([r*L,phase,s*z*L])),col,.15)
+         }
+       }
+       ring(L,s*L*Math.SQRT1_2,col,.52,true)
+     }
+     for(const [i,path] of paths.entries()){
+       const kmax=section?2:6
+       for(let m=0;m<kmax;m++){
+         const project=([r,p,z])=>proj([(section&&m===1?-1:1)*r*L,p+tau*m/6,s*z*L])
+         if(!section)line(path.filter((_,j)=>j%6===0).map(project),col,.08)
+         const tail=path.slice(Math.max(0,step-175),step+1).map(project)
+         line(tail,col,.8,1.8)
+         dot(tail.at(-1),col,i===1?4:2.6)
+       }
+     }
+   }
+   const z=L*Math.SQRT1_2
+   ring(b*L,z,color[2],.95)
+   for(const k of [1,-1])dot(proj([k*b*L,0,z]),color[2],3.8)
+   if(section){
+     for(const k of [1,-1])line([proj([k*L,0,0]),proj([k*L,0,1.85*L])],color[2],.43,1,[4,4])
+   }
+ }else{
+   ring(1,0,color[2],.38,true)
+   const R=core.radius
+   for(const s of [1,-1]){
+     const col=color[s>0?0:1]
+     for(const k of [1,.66,.33]){
+       const level=s*k*h
+       ring(1,level,col,.26,true)
+       ring(R,level*core.height,col,.68)
+       const count=section?2:12
+       for(let j=0;j<count;j++){
+         const start=[section&&j===1?-1:1,tau*j/count,level]
+         const pts=Array.from({length:81},(_,i)=>proj(Flow.point(start,t*i/80,w)))
+         line(pts,col,section?.92:j%4?.31:.82,section||j%4===0?1.6:.9)
+         dot(pts.at(-1),col,section||j%4===0?3.6:1.9)
+         if(t>.35&&(section||j%4===0))arrow(pts[48],pts[50],col)
+       }
+     }
+   }
+   ring(R,0,color[2],.84)
+   if(!section)for(let j=0;j<3;j++){
+     const angle=core.angle+j*tau/3
+     line([proj([-R,angle,0]),proj([R,angle,0])],color[2],.92,1.5)
+     dot(proj([R,angle,0]),color[2],4.5)
+     dot(proj([-R,angle,0]),color[2],2.1)
+   }
+ }
+ C.restore()
+ dot([0,0],'#f8f8ee',2)
+ label(0,-167,'+Z');label(0,179,'−Z')
+ const end=-280+scale/2
+ line([[-280,164],[-280,169],[end,169],[end,164]],'#aac8cd',.86,1.3)
+ label(-280,158,'0.5 units','#aac8cd','left')
+ label(-280,-158,local?'L = '+fixed(L,2):'R = '+fixed(core.radius,2),color[2],'left')
+ label(280,-158,section?'θ hidden':w>0?'↺ +Ω':w<0?'↻ −Ω':'Ω = 0','#e8f5f3','right')
+}
+
+function update(){
+ const value=n('time'),t=local?value*.02:value*.001,w=n('spin')/10,h=n('height')/100,L=n('length')/100,b=n('probe')/100
+ set('tv',fixed(t,local?2:3));set('sv',fixed(w,1));set('hv',fixed(h,2));set('lv',fixed(L,2));set('pv',fixed(b,2))
+ let caption
+ if(local){
+   const z=L*Math.SQRT1_2, q=Flow.flux(b*L,z,L,1),speed=Flow.local(b*L,z,L,1,w).uz
+   displayStats([['Axial speed at rim',fixed(speed)],['Local spin at rim',fixed(Flow.local(b*L,z,L,1,w).omega)],['Disk flux',fixed(q)],['Exterior flux',fixed(-q)]])
+   set('note','Finite energy. Tracers follow a fixed velocity field. Keeping this localized vortex steady requires a force.')
+   set('force',fixed(Flow.residual(L,.05,w),4))
+   set('graphTag','At z = L / √2')
+   set('graphTitle','Flux inside the probe')
+   graph(Math.ceil(Flow.flux(L,z,L,1)*10)/10,2.2,b,k=>Flow.flux(k*L,z,L,1),'#08796d',[0,.5,1,1.5,2.2])
+   set('graphNote','Horizontal axis b / L. The upward flux through the disk is 2πψ(b, z). It peaks at b = L. Fluid beyond L returns downward. The flux through the whole plane is exactly zero.')
+   caption=section?'The loops show a slice through the axis. The gold line spans the probe disk. Only the radial and axial motion is visible.':'Faint paths span 48 tracer time units. The section loops close, but a tracer can return at a different angle. Gold marks a probe at fixed height.'
+ }else{
+   const c=Flow.core(t,w)
+   displayStats([['Radius R',fixed(c.radius)],['Spin Ω',fixed(c.omega)],['Height factor',fixed(c.height,2)+' ×'],['ΩR²',fixed(c.omega*c.radius**2)]])
+   set('note','Exact unforced example. Speed grows with distance from the origin, giving infinite total energy in space. It cannot establish finite-energy breakdown.')
+   set('graphTag','Compression over time')
+   set('graphTitle','Area left in the ring')
+   graph(1,.88,t,x=>1-x,'#08796d',[0,.22,.44,.66,.88])
+   set('graphNote','Horizontal axis t. The remaining fraction of the initial area is R² = 1 − t. Multiplying this by the height factor gives '+fixed(c.height*c.radius**2)+' throughout. The narrowing cylinder conserves volume.')
+   caption=section?'The two sides of an axial slice move inward as the rings separate vertically. Dashed marks show the starting widths.':'Trace the upper and lower rings from their dashed outlines. The three gold diameters turn together. The larger tips are 120° apart.'
+ }
+ set('caption',caption)
+ $('flow').setAttribute('aria-label',caption)
+ draw(t,w,h,L,b)
+}
+function stop(){
+ playing=false
+ cancelAnimationFrame(request)
+ set('play','▶ Play')
+}
+function frame(now){
+ if(!playing)return
+ elapsed+=(now-last)*(local?.115:.085)
+ last=now
+ $('time').value=Math.round(elapsed)
+ update()
+ if(elapsed>=+$('time').max)stop()
+ else request=requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{
+ if(playing)return stop()
+ elapsed=n('time')>=+$('time').max?0:n('time')
+ playing=true;set('play','Ⅱ Pause');last=performance.now()
+ request=requestAnimationFrame(frame)
+}
+function view(slice){
+ section=slice
+ $('orbit').setAttribute('aria-pressed',!slice);$('section').setAttribute('aria-pressed',slice)
+ set('legend',local?'Probe':slice?'Middle ring':'Three pins')
+ update()
+}
+function select(isLocal){
+ stop();local=isLocal
+ $('core').setAttribute('aria-pressed',!local);$('return').setAttribute('aria-pressed',local)
+ $('time').max=local?2400:880;$('time').value=local?570:790
+ $('affine').hidden=$('coreText').hidden=local
+ $('local').hidden=$('localText').hidden=!local
+ set('clock',local?'Tracer time':'Time t');set('sp',local?'Spin coefficient Ω':'Initial spin Ω₀')
+ set('method',local?'Frozen flow':'Exact trajectories')
+ set('tag',local?'Return circulation':'Time evolution')
+ view(local)
+}
+$('core').onclick=()=>select(false);$('return').onclick=()=>select(true)
+$('orbit').onclick=()=>view(false);$('section').onclick=()=>view(true)
+for(const e of document.querySelectorAll('input'))e.oninput=()=>{if(e.id==='time')stop();update()}
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);select(false)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+select(false)
+</script>
+</html>

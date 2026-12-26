@@ -14,7 +14,10 @@ def main():
         source = path.read_text(encoding="utf-8")
         ns = re.search(r"^namespace (\S+)$", source, re.M)[1]
         names.extend(ns + "." + key for key in re.findall(r"^theorem (\w+)", source, re.M))
-    if "ThreePins.gradient_limit" not in names or len(set(names)) != len(names):
+    required = {"ThreePins.gradient_limit", "ThreePins.Spin.finite_energy_iff",
+                "ThreePins.Spin.momentum_iff", "ThreePins.ReturnFlow.obstruction",
+                "ThreePins.Twins.opposite_rates"}
+    if not required.issubset(names) or len(set(names)) != len(names):
         raise SystemExit("Missing principal theorem or duplicate entries")
     with tempfile.TemporaryDirectory() as folder:
         audit = Path(folder) / "Audit.lean"

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three pins · The two vortices</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#112f3d;font:16px/1.52 system-ui,sans-serif}main{max-width:1140px;padding:28px;margin:auto}
+header,nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #adbeba;padding-bottom:16px}
+.tag,header b{font:bold 12px/1.4 system-ui;letter-spacing:1.45px;text-transform:uppercase}.tag,a{color:#08766b}a{font-size:14px}h1,h2,strong{font:normal 30px/1.08 Georgia,serif}h1{font-size:clamp(36px,5vw,56px);margin:28px 0 12px;letter-spacing:-1.4px}h2{font-size:25px;margin:10px 0}p{margin:10px 0 18px;max-width:870px;color:#415962}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin:16px 0}article{padding:23px;min-width:0;border:1px solid #cdd8d7;border-radius:9px;background:white}
+.dark{background:#102d39;border:none;color:#f0faf9}.dark .tag{color:#80dfd0}.dark p{color:#d4e3e1;font-size:14px;margin-bottom:0}svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+button{cursor:pointer;background:white;color:#12655e;border:1px solid #9fbbb9;padding:7px 12px;font:600 14px system-ui;border-radius:5px}
+button[aria-pressed=true],button:hover{background:#0b776e;color:white}input{width:100%;accent-color:#08766b;margin:14px 0}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:19px}.values div{padding:11px 0;border-top:1px solid #cdd8d7}strong{display:block;font-size:clamp(22px,2.4vw,30px);margin:7px 0;font-variant-numeric:tabular-nums}
+small{color:#435b64}.plus{color:#08766b}.minus{color:#aa4427}.result{background:#e6f5ef;color:#112f3d;font-size:15px;padding:13px;border-left:3px solid #08766b;margin-bottom:0}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:16px}
+@media(max-width:830px){main{padding:15px}.grid{grid-template-columns:1fr}article{padding:17px}}@media(max-width:500px){.triple{grid-template-columns:1fr 1fr}.triple div:last-child{grid-column:1/-1}svg{width:calc(100% + 22px);margin-left:-11px}}
+</style>
+<main>
+<header><b>Tri-Octagon / Fluid mechanics</b><nav><a href="spin.html">Spin and return</a><a href="../paper/spin.pdf">Paper II ↗</a></nav></header>
+<h1>They agree at every pin.</h1>
+<p>Two smooth vortices start with the same central spin, total energy and enstrophy. Move the probe off the two sampling rings to reveal the difference. One center is about to speed up, the other to slow down.</p>
+<div class="grid">
+<article class="dark">
+<div class="row"><span class="tag">Initial angular speed · whole space</span><button id="mode" aria-pressed="false">Show difference</button></div>
+<svg id="plot" viewBox="0 0 560 294" role="img" aria-label="Angular speeds against radius. The profiles coincide at the center, 0.84 and 1."></svg>
+<p><span id="key">Teal shows the plus profile. Orange shows the minus profile.</span> The dashed lines mark radii 0.84 and 1. Each ring has six pin endpoints.</p></article>
+<article>
+<div class="tag">Probe the waist</div>
+<div class="row"><label for="radius">Radius</label><strong id="where"></strong></div>
+<input type="range" id="radius" min="0" max="140" step="1" value="84">
+<div class="controls"><button data-r="0">Center</button><button data-r="35">0.35</button><button data-r="84">0.84</button><button data-r="100">1.00</button></div>
+<div class="values"><div><small>Plus speed</small><strong class="plus" id="wp"></strong></div><div><small>Minus speed</small><strong class="minus" id="wm"></strong></div></div>
+<p id="report" aria-live="polite" class="result"></p>
+</article></div>
+<article><div class="row"><span class="tag">Separate numerical test · periodic box · 90³</span><nav id="clock"><button data-t="0">t = 0</button><button data-t="1">0.02</button><button data-t="2">0.04</button></nav></div>
+<h2>Follow the center after release</h2>
+<div class="values triple" aria-live="polite"><div><small>Plus center spin</small><strong id="cp" class="plus"></strong></div><div><small>Minus center spin</small><strong id="cm" class="minus"></strong></div><div><small>Largest velocity gap at a pin</small><strong id="gap"></strong></div></div>
+<p id="timeNote"></p>
+<small>These are saved simulation checkpoints. Periodization slightly changes the whole-space moments. The initial data shown above stay fixed as you change time here.</small>
+</article><p><a href="../simulation/twins.csv">Simulation data</a> · <a href="https://github.com/pzychozen/navier-stokes-three-pins/blob/main/simulation/twins.md">Methods and controls ↗</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id), data=[[0,1,1,1.75541673429e-16],[0.02,1.01532798628,0.983290237488,0.000138417082747],[0.04,1.02316302929,0.971469936617,0.00030564362743]]
+const A=-222867752118994416/206833077323150545,B=50557812962716608/206833077323150545
+const D=s=>s*Math.exp(-3*s)*(1-s)**2*(1-s/.84**2)**2*(1+A*s+B*s*s)
+let diff=false
+function render(){
+ $('key').textContent=diff?'The gold curve shows the plus profile with the minus profile subtracted.':'Teal shows the plus profile. Orange shows the minus profile.'
+ const r=Number($('radius').value)/100,s=r*r,d=D(s)
+ $('where').textContent=r.toFixed(2)
+ $('wp').textContent=(Math.exp(-s)+d).toFixed(6)
+ $('wm').textContent=(Math.exp(-s)-d).toFixed(6)
+ $('report').textContent=r===0?'Both start at 1. The same stretching (+1) meets different diffusion (0 or −2), giving initial rates +1 and −1.':d===0?'Both the velocities and their first derivatives agree here. Turning the pins around the axis cannot separate them.':'Signed angular speed difference at this radius is '+(2*d).toPrecision(5)+'. This is a measurement between or beyond the original rings.'
+ for(const b of document.querySelectorAll('[data-r]'))b.setAttribute('aria-pressed',Number(b.dataset.r)===Number($('radius').value))
+ const X=x=>53+343*x,Y=v=>248-(v-(diff?-.02:0))*(diff?1580:214)
+ const line=(x,y,u,v,col,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>'
+ const text=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="#d7e6eb" font-size="14" text-anchor="'+anchor+'">'+t+'</text>'
+ let graph=''
+ for(const v of diff?[-.02,0,.04,.08,.12]:[0,.25,.5,.75,1])graph+=line(53,Y(v),533,Y(v),'#375660')+text(45,Y(v)+5,v,'end')
+ for(const x of [0,.35,.7,.84,1,1.4])graph+=text(X(x),269,x)
+ graph+=text(287,290,'Radius')
+ for(const x of [.84,1])graph+=line(X(x),20,X(x),248,'#c7dadb','4 4')
+ graph+=line(X(r),19,X(r),248,'#ffc974')
+ for(const sign of diff?[0]:[-1,1]){
+   const color=['#ffad78','#ffd787','#67ebd4'][sign+1]
+   const f=x=>sign?Math.exp(-x*x)+sign*D(x*x):2*D(x*x)
+   let p=''
+   for(let i=0;i<=560;i++){const x=i/400;p+=(i?'L':'M')+X(x)+' '+Y(f(x))}
+   graph+='<path d="'+p+'" stroke="'+color+'" stroke-width="3" fill="none"/><circle cx="'+X(r)+'" cy="'+Y(f(r))+'" r="5" stroke="#102d39" fill="'+color+'"/>'
+ }
+ $('plot').innerHTML=graph
+}
+function read(i){
+ const [t,p,m,g]=data[i]
+ for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',Number(b.dataset.t)===i)
+ $('cp').textContent=p.toFixed(6);$('cm').textContent=m.toFixed(6);$('gap').textContent=g.toExponential(3)
+ $('timeNote').textContent=t?'The center spins have separated by '+(p-m).toFixed(6)+' at t = '+t+'.':'The initial velocity gap is at rounding precision. The computed rates of change at the center already have opposite signs.'
+}
+$('radius').oninput=render
+$('mode').onclick=()=>{diff=!diff;$('mode').setAttribute('aria-pressed',diff);$('mode').textContent=diff?'Show both profiles':'Show difference';render()}
+for(const b of document.querySelectorAll('[data-r]'))b.onclick=()=>{$('radius').value=b.dataset.r;render()}
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>read(+b.dataset.t)
+$('plot').onclick=e=>{const svg=$('plot'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;$('radius').value=Math.round((pt.matrixTransform(svg.getScreenCTM().inverse()).x-53)/3.43);render()}
+render();read(0)
+</script></html>

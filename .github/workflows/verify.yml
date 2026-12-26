@@ -29,5 +29,31 @@ jobs:
           lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' ThreePins/*.lean | sort -u)
       - name: Build the local theorems and audit assumptions
         run: python3 verify.py
-      - name: Reproduce the numerical examples
-        run: node examples/test.mjs
+      - name: Test both offline flow models
+        run: |
+          node examples/test.mjs
+          node examples/spin-test.mjs
+
+  fluid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install the two numerical dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install numpy==2.4.4 sympy==1.14.0
+      - name: Verify exact identities and scale profiles
+        run: |
+          .venv/bin/python analysis/check.py
+          .venv/bin/python analysis/layers.py
+      - name: Replay three periodic studies against the recorded data
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          .venv/bin/python simulation/test_vortices.py
+          .venv/bin/python simulation/twins.py --workers 2
+          .venv/bin/python simulation/vortices.py --workers 2
+          .venv/bin/python simulation/transfer.py --workers 2

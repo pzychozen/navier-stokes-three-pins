@@ -1,6 +1,7 @@
 """Build the vector PDF from the adjacent manuscript. No network or data files."""
 from pathlib import Path
-from math import sin, cos, pi
+from math import sin, cos, pi, log, exp
+import argparse
 import re
 import os
 import matplotlib as mpl
@@ -15,8 +16,11 @@ from reportlab.pdfbase import pdfmetrics
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent
-dest = ROOT / 'three-pins.pdf'
-src = (ROOT / 'paper.md').read_text(encoding='utf-8').strip()
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--spin", action="store_true", help="Build Paper II with its simulation figures.")
+spin=parser.parse_args().spin
+dest = ROOT / ('spin.pdf' if spin else 'three-pins.pdf')
+src = (ROOT / ('spin.md' if spin else 'paper.md')).read_text(encoding='utf-8').strip()
 W, H = A4
 L = 49
 R = W - L
@@ -29,9 +33,9 @@ for face, path in [('S','DejaVuSans'),('B','DejaVuSans-Bold'),('F','DejaVuSerif'
 os.environ["SOURCE_DATE_EPOCH"] = "1798243200"  # manuscript edition, 2026-12-26 UTC
 c = Canvas(str(dest), pagesize=A4, invariant=1, pageCompression=1)
 c.setCreator('Three Pins / paper/render.py')
-c.setTitle('Local velocity gradients from three pins')
+c.setTitle('Spin, compression and return flow' if spin else 'Local velocity gradients from three pins')
 c.setAuthor('Hilmir (pzychozen), with ChatGPT and Codex')
-c.setSubject('Reconstruction at an incompressible differentiable point with a known vorticity line')
+c.setSubject('Dynamics of compressing vortices, finite angular closure and observations' if spin else 'Reconstruction at an incompressible differentiable point with a known vorticity line')
 def text(x,y,s,size=10,col=ink,face='S',align='left'):
     width=pdfmetrics.stringWidth(s,face,size)
     x=x-({'left':0,'center':.5,'right':1}[align])*width
@@ -60,7 +64,7 @@ def para(t,top,size=10.6,lh=16,width=A,x=L,face='F',color=ink):
         top-=lh
         text(x,top,row,size,color,face)
     if url:
-        title=['','Official problem statement','Theorem 1.1 (PDF)','TriOcta Lab on GitHub','Three pins on GitHub'][int(t[1])]
+        title=(['','Official problem statement','Axisymmetric equations','Angular momentum estimates','Local regularity','Critical norm estimates','Forced-flow paper','Project and reproduction files','Gamma function definitions','Gamma function magnitudes'] if spin else ['','Official problem statement','Theorem 1.1 (PDF)','TriOcta Lab on GitHub','Three pins on GitHub'])[int(t[1])]
         top-=lh
         text(x,top,title,9.3,teal,'B')
         c.linkURL(url[1],(x,top-3,x+pdfmetrics.stringWidth(title,'B',9.3),top+10),relative=0)
@@ -95,7 +99,132 @@ def equation(s,top):
     c.drawPath(p,stroke=0,fill=1,fillMode=1)
     c.restoreState()
     return top-high-(24 if special else 14)
+def spinplot(key,top):
+    if key=='spin':
+        y=top-200
+        box(L,y,A,190,ink)
+        bright,cold,warm=map(HexColor,['#ecfcf8','#69e2ce','#ffb795'])
+        cx=L+123
+        line(cx,y+12,cx,y+178,muted)
+        for i in range(9):
+            z=i/8
+            rr=98/(1+2*z)**.5
+            yc=y+162-z*132
+            c.setStrokeColor(HexColor('#466578'))
+            c.setLineWidth(.6)
+            c.ellipse(cx-rr,yc-rr*.20,cx+rr,yc+rr*.20,stroke=1,fill=0)
+        for j in range(3):
+            for k in range(161):
+                t=k/160
+                phi=2*pi*j/3+2.1*log(1+2*t)
+                rad=98/(1+2*t)**.5
+                x1,y1=cx+rad*cos(phi),y+162-132*t+.2*rad*sin(phi)
+                if k:line(x0,y0,x1,y1,[cold,warm,bright][j],1.5)
+                if k in (0,160):ring(x1,y1,2.3,[cold,warm,bright][j],True)
+                x0,y0=x1,y1
+        text(L+250,y+152,'ONE MATERIAL RING',9,cold,'B')
+        text(L+250,y+118,'Radius falls.',18,bright,'F')
+        text(L+250,y+92,'Spin increases.',18,bright,'F')
+        text(L+250,y+53,'Three tracers at successive times',9,cold)
+        text(L+250,y+36,'Time increases down the page.',9,cold)
+        return y-8
+    if key=='cells':
+        y=top-141
+        box(L,y,A,135,light)
+        x0,y0=L+121,y+67.5
+        line(x0-103,y0,x0+103,y0,muted,.5)
+        line(x0,y0-58,x0,y0+58,muted,.5)
+        # Normalized exact contours of r² z exp(−r²−z²), in the two halves.
+        for sign in [1,-1]:
+            col=teal if sign==1 else rust
+            for ratio in [.12,.4,.72,.94]:
+                for j in range(145):
+                    theta=2*pi*j/144
+                    left,right=0.,5.
+                    for _ in range(30):
+                        t=(left+right)/2
+                        r,z=1+t*cos(theta),2**(-.5)+t*sin(theta)
+                        if min(r,z)>0 and r*r*z*exp(-r*r-z*z)>ratio*exp(-1.5)/2**.5:
+                            left=t
+                        else:right=t
+                    px,py=x0+39*r,y0+sign*30*z
+                    if j:
+                        for direction in [1,-1]:
+                            line(x0+direction*(px-x0),py,x0+direction*(xx-x0),yy,col,.95)
+                    xx,yy=px,py
+        text(L+253,y+105,'MERIDIONAL SECTION',8.7,teal,'B')
+        text(L+253,y+82,'One toroid above the waist',10,teal,'B')
+        text(L+253,y+65,'One below, with reversed flow',10,rust,'B')
+        text(L+253,y+38,'Closed contours of the stream function.',9,ink)
+        text(L+253,y+22,'Left and right cut the same toroid.',9,ink)
+        return y-9
+    import csv
+    if key in ('layers','flux'):
+        y=top-129
+        box(L,y,A,123,light)
+        layer=key=='layers'
+        folder='analysis' if layer else 'simulation'
+        name='layers.csv' if layer else 'transfer.csv'
+        with (ROOT.parent/folder/name).open() as f:
+            rows=list(csv.DictReader(f))
+        groups=[('same','Same sign'),('alternate','Alternating'),('decay','Decaying')] if layer else [('co','Co-rotating'),('matchE','Opposed, matched energy'),('compress','Reversed circulation')]
+        for j,(key1,caption) in enumerate(groups):
+            labels=[caption]
+            for value in ([8,32,128] if layer else [('0','2'),('0','4'),('0.6','2'),('0.6','4')]):
+                if layer:
+                    targets=[r for r in rows if r['q']=='0.84' and r['pattern']==key1 and int(r['layers'])==value]
+                    assert len(targets)==1
+                    labels.append(f"{float(targets[0]['L3_cubed']):.7g}")
+                else:
+                    targets=[r for r in rows if r['case']==key1 and r['n']=='72' and (r['time'],r['upper'])==value]
+                    assert len(targets)==1
+                    labels.append(f"{float(targets[0]['flux'])*10000:+.4f}")
+            title=['Cubed L³ norm at q = 0.84','8 layers','32 layers','128 layers'] if layer else ['Flux × 10⁴','Start, K=2','Start, K=4','End, K=2','End, K=4']
+            for i,label in enumerate(labels):
+                pt=L+12 if i==0 else R-14-(len(labels)-i-1)*(96 if layer else 77)
+                align='left' if i==0 else 'right'
+                if j==0:text(pt,y+101,title[i],9.2,teal,'B',align)
+                text(pt,y+73-27*j,label,9.5,ink if layer or not i else (teal if label.startswith('+') else rust),'S',align)
+            if j==0:line(L+12,y+91,R-14,y+91,muted,.6)
+        return y-8
+    split=key=='split'
+    with (ROOT.parent/'simulation'/('twins.csv' if split else 'vortices.csv')).open() as f:
+        rows=list(csv.DictReader(f))
+    y=top-180
+    box(L,y,A,174,light)
+    for index in range(2):
+        x=L+44+index*246
+        if split:
+            field=['spin','pin_gap_vs_plus'][index]
+            title=['Central angular velocity','Maximum pin difference'][index]
+            lower,upper=[(.96,1.04),(0,.0004)][index]
+            cases=['plus','minus'] if index==0 else ['minus']
+        else:
+            field=['spin','enstrophy'][index]
+            title=['Central angular velocity','Mean enstrophy'][index]
+            lower,upper=[(1.5,2.7),(.06,.09)][index]
+            cases=['co']
+        text(x-28,y+148,title,10,ink,'B')
+        for t in (0,.5,1):
+            line(x,y+42+83*t,x+181,y+42+83*t,HexColor('#c5d9d7'),.55)
+            text(x-4,y+39+83*t,f'{lower+(upper-lower)*t:g}',7.6,muted,'S','right')
+        for case in cases:
+            col=rust if case=='minus' or not split and index else teal
+            pts=[row for row in rows if row['case']==case and row['n']==('90' if split else '72')
+                 and row['steps']==('8' if split else '36')]
+            assert len(pts)==(3 if split else 4)
+            for j,row in enumerate(pts):
+                px=x+181*j/(len(pts)-1)
+                py=y+42+83*(float(row[field])-lower)/(upper-lower)
+                if j:line(xx,yy,px,py,col,1.6)
+                ring(px,py,2.8,col,True)
+                text(px,y+26,row['time'],8,muted,'S','center')
+                xx,yy=px,py
+    text(L+16,y+8,'Time in simulation units. '+('Teal is plus, orange is minus. At right the gap compares the two flows.' if split else 'Both panels show the same co-rotating run.'),8.2,muted)
+    return y-11
+
 def plot(key,top):
+    if spin:return spinplot(key,top)
     if key=='cover':
         y=top-220
         box(L,y,A,203,ink)
@@ -173,14 +302,14 @@ def plot(key,top):
     return y-10
 
 pages=re.split(r'\n\n(?=## \d\d \| )',src)
-assert len(pages)==14
+assert len(pages)==(23 if spin else 14)
 for index,page in enumerate(pages):
     title,*blocks=page.split('\n\n')
     heading=title[2:] if not index else title.split('| ')[1]
     c.bookmarkPage('s'+str(index))
     c.addOutlineEntry(heading,'s'+str(index))
     text(L,H-43,'TRI-OCTAGON     /     FLUID MECHANICS',8.4,teal,'B')
-    text(R,H-43,'LOCAL RECONSTRUCTION     •     01' if not index else f'SECTION    {index:02}',8.4,muted,'B','right')
+    text(R,H-43,('DYNAMICS     •     02' if spin else 'LOCAL RECONSTRUCTION     •     01') if not index else f'SECTION    {index:02}',8.4,muted,'B','right')
     line(L,H-55,R,H-55,teal,1.15)
     line(L,45,R,45,light,1)
     text(L,30,'THREE PINS      /      RESEARCH NOTE',7.7,muted,'B')
@@ -190,8 +319,8 @@ for index,page in enumerate(pages):
         text(L,H-97,heading,size,ink,'F')
         top=H-110
     else:
-        text(L,H-104,'Local velocity gradients',32,ink,'F')
-        text(L,H-145,'from three pins',32,teal,'I')
+        text(L,H-104,'Spin, compression' if spin else 'Local velocity gradients',32,ink,'F')
+        text(L,H-145,'and return flow' if spin else 'from three pins',32,teal,'I')
         text(L,H-178,blocks.pop(0),11.7,muted)
         for j in [0,1]:text(L,H-212-17*j,blocks.pop(0),10,ink,'S')
         top=H-237
@@ -210,6 +339,7 @@ for index,page in enumerate(pages):
             para(block[2:],top-7,9.8,14,A-29,L+14,'S')
             top=y-6
         elif block.startswith('['):top=para(block,top,9.3,13.5,face='S')
+        elif spin:top=para(block,top,10.7,16.2)
         else:top=para(block,top)
     print(index+1,round(top),heading)
     if top<53:raise ValueError(('Page overflow',index+1))
