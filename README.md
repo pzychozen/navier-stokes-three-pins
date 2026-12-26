@@ -11,14 +11,14 @@
 Freeze a differentiable velocity field at a point. Assume zero divergence there and supply a unit normal $n$ parallel to the local curl, or any unit normal if the curl vanishes. Place three coplanar unit directions $e_j$ at 120° in the plane perpendicular to $n$. At each radius $h$ measure **all three velocity components** at both ends of each pin.
 
 $$
-H_h = \frac23\sum_{j=1}^3 \frac{u(x+h e_j)-u(x-h e_j)}{2h} e_j^\top,
+H_h = \frac{2}{3}\sum_{j=1}^3 \frac{u(x+h e_j)-u(x-h e_j)}{2h} e_j^\top,
 \qquad H=\lim_{h\downarrow0} H_h .
 $$
 
 The two in-plane columns come from the samples. Alignment supplies two entries of the missing column, and incompressibility supplies its last entry. The full gradient is
 
 $$
-\boxed{\nabla u = H + \left(H^\top n - \operatorname{tr}(H)n\right)n^\top .}
+\boxed{\nabla u = H + \left(H^\top n - \mathrm{tr}(H)n\right)n^\top .}
 $$
 
 For a forward displacement the signed step is $h$. For the opposite displacement it is $-h$. Dividing the second increment by a positive length instead reverses its sign. Section 02 works through both conventions.

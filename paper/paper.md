@@ -133,7 +133,7 @@ For any in-plane vector v, Pv = v, so Hv = Gv. Also Hn = 0. With n along z, H co
 Take the trace of H = G − (Gn)nᵀ. The trace of a vector outer product is the dot product of its factors. Thus
 
 $$
-n^\top S n=n^\top G n=\operatorname{tr}G-\operatorname{tr}H.
+n^\top S n=n^\top G n=\mathrm{tr}G-\mathrm{tr}H.
 $$
 
 When divergence is zero this becomes the negative trace of H. Only the scalar projection along each pin is required for this particular quantity.
@@ -151,7 +151,7 @@ $$
 Suppose u is differentiable at x, its divergence is zero there and its curl is parallel to the supplied unit normal n or vanishes. In the derivative limit, the six vector samples determine a unique velocity gradient.
 
 $$
-\boxed{G=H+\left(H^\top n-\operatorname{tr}(H)n\right)n^\top}
+\boxed{G=H+\left(H^\top n-\mathrm{tr}(H)n\right)n^\top}
 $$
 
 ### Proof
@@ -185,7 +185,7 @@ With n along z, retain the two measured columns. Copy G₃₁ to G₁₃ and G�
 Denote the reconstruction in Theorem 1 by R(H), even when the true field does not satisfy its assumptions. Write δ for divergence. Without assuming either alignment or incompressibility, the same decomposition yields
 
 $$
-Gn=H^\top n+\omega\times n+(\delta-\operatorname{tr}H)n.
+Gn=H^\top n+\omega\times n+(\delta-\mathrm{tr}H)n.
 $$
 
 The omitted terms form the entire error. Their directions are orthogonal. For the Frobenius norm, the square root of the sum of the squared matrix entries,
@@ -241,7 +241,7 @@ $$
 At nonzero vorticity take n along ω. The stretching term is then
 
 $$
-\omega^\top S\omega=|\omega|^2 n^\top S n=-|\omega|^2\operatorname{tr}H .
+\omega^\top S\omega=|\omega|^2 n^\top S n=-|\omega|^2\mathrm{tr}H .
 $$
 
 At zero vorticity the term vanishes regardless of the axis. A zero strain projection along a direction never suffices to establish that the velocity or vorticity is zero.
